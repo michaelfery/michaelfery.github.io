@@ -106,7 +106,9 @@ La solution a été de lui faire porter le crème neutre de la page, identique e
 
 Ce travail a eu lieu sur le prototype. Trois jours plus tard, j'ai reconstruit l'application proprement dans un nouveau dépôt, et c'est cette version qui est sur le Play Store. Les revirements y sont restés : les onglets en bas (Profil est depuis devenu Réglages) et le score de santé, dont un appui ouvre le détail du calcul.
 
-![L'accueil d'Almanac : le score de santé, les tâches du mois et les dates à relever](/almanac/assets/shots/fr/01-home.webp){: width="320" }
+![L'accueil d'Almanac : le score de santé, les tâches du mois et les dates à relever](/almanac/assets/shots/fr/01-accueil.webp){: width="320" }
+
+![La fiche d'une tâche dans Almanac : les étapes numérotées, le matériel nécessaire et ce qui arrive si on ne la fait pas](/almanac/assets/shots/fr/03-fiche.webp){: width="320" }
 
 Le système de design a continué d'évoluer, avec la même méthode. Les points colorés de gravité, refusés le 11 août, sont revenus sous une forme strictement encadrée : un point, réservé à noter une seule chose et à la feuille de calcul du score, et explicitement **pas** une palette d'état générale. Le document de design note qu'on a essayé de colorer toute une liste avec, et que la liste « s'est mise à se disputer avec le thème ». Un refus peut lui aussi être révisé, à condition d'écrire pourquoi.
 
