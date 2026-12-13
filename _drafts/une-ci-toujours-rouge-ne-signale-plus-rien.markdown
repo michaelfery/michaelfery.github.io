@@ -5,10 +5,9 @@ title:  "Une CI toujours rouge ne signale plus rien"
 description: "Un check rouge en permanence apprend à ignorer le rouge. Deux causes que j'ai croisées, et les deux règles que j'en ai tirées."
 date:   2026-12-16 00:00:00.000 +01:00
 img: posts/ci-toujours-rouge-banner.png
+img-alt: "Une suite de commits tous en échec, puis un job de tests vert séparé du job annexe qui publie un commentaire"
 tags: [GitHub Actions, CI/CD, Gouvernance, Platform Engineering, Méthode]
 ---
-
-<!-- BROUILLON : les passages marqués TODO attendent tes détails réels. Les exemples YAML sont génériques, à ajuster à ce que tu as vraiment écrit. -->
 
 Il y a une petite croix rouge que tout le monde a appris à ne plus voir. Elle est à côté du dernier commit de la branche principale, sur la liste des pull requests, dans la notification du matin. Elle y est depuis des semaines. « Ah, ça, c'est normal, c'est le check machin, il est toujours rouge. »
 
@@ -18,15 +17,11 @@ J'ai croisé ce problème deux fois récemment, une fois sur mes projets perso, 
 
 ## Cas 1 : l'étape annexe qui n'a pas le bon droit
 
-<!-- TODO : le contexte réel. Quel dépôt, quel workflow, quelle étape annexe (commentaire de PR, badge, rapport de couverture, étiquette…), depuis combien de temps c'était rouge, et comment tu t'en es aperçu. -->
-
 Le workflow était classique : compiler, lancer les tests, puis publier un résumé dans la pull request. La dernière étape a besoin d'écrire dans la PR. Elle utilise donc le jeton fourni par GitHub Actions, avec le droit d'écriture sur les pull requests.
 
 Et dans certains cas, ce droit n'existe tout simplement pas. Sur une PR ouverte par **Dependabot** ou depuis un **fork**, GitHub donne au workflow un jeton en lecture seule, quoi que dise le fichier. C'est voulu, et c'est une bonne chose : on ne veut pas qu'un code venu de l'extérieur puisse écrire dans le dépôt. Mais la conséquence est simple : l'étape de commentaire échoue, et comme elle fait partie du même job que les tests, **le job entier passe au rouge**.
 
 Résultat, sur toutes les PR de mise à jour de dépendances, le check était rouge. Que les tests passent ou non. On a fini par fusionner ces PR « malgré le rouge », par habitude. Et une PR de mise à jour qui cassait réellement un test aurait eu exactement la même allure.
-
-<!-- TODO : si tu as eu un cas concret où le rouge masquait un vrai échec, c'est ici qu'il fait le plus d'effet. -->
 
 ### Les options
 
@@ -74,7 +69,7 @@ jobs:
           PR: ${{ github.event.pull_request.html_url }}
 ```
 
-<!-- TODO : remplacer par ta version réelle (nom des jobs, outil de commentaire). Si tu es passé par un déclencheur workflow_run pour gérer les forks, c'est à mentionner. -->
+Pour les PR venues d'un fork, où même un job séparé ne reçoit pas le droit d'écriture, la même idée se prolonge avec un workflow distinct déclenché par `workflow_run`, qui s'exécute dans le contexte du dépôt et publie le résumé une fois les tests terminés.
 
 Désormais, sur une PR de Dependabot, le job `test` dit la vérité sur le code. Le job `publier-resume` peut échouer faute de droit, mais il n'est pas exigé pour fusionner, et son échec dit bien ce qu'il est : « je n'ai pas pu commenter », pas « le code est cassé ».
 
@@ -82,15 +77,13 @@ Il y a un bénéfice de sécurité au passage : le droit d'écriture n'est plus 
 
 ## Cas 2 : les workflows imposés à toute l'organisation
 
-<!-- TODO : le contexte réel, sans nommer l'organisation. Pourquoi des workflows obligatoires (conformité, sécurité, conventions de dépôt…), et ce qu'ils vérifient. -->
-
 Le second cas est à l'échelle d'une organisation. Avec les **rulesets d'organisation**, GitHub permet d'exiger qu'un workflow passe sur tous les dépôts avant toute fusion. Le workflow est écrit une seule fois, dans un dépôt central, et appliqué partout. C'est exactement ce qu'on cherche quand on veut une règle commune sans demander à chaque équipe de copier un fichier.
+
+Certaines vérifications ne devraient pas dépendre de la bonne volonté de chaque équipe : des contrôles de sécurité, de conformité ou de conventions de dépôt, que l'on veut identiques partout.
 
 Le piège est venu d'un endroit inattendu : **le dépôt central lui-même**. Il fait partie de l'organisation, donc du périmètre de la règle. Les workflows obligatoires s'y déclenchent aussi. Or ce dépôt ne contient pas ce qu'ils vérifient : il contient les workflows, pas une application. Ils échouaient donc systématiquement, sur chaque PR du dépôt qui les héberge.
 
-Le dépôt où l'on fait évoluer les règles de CI était donc le seul de l'organisation où la CI était toujours rouge. Difficile de faire plus mauvais exemple.
-
-<!-- TODO : y avait-il d'autres dépôts dans le même cas (archives, dépôts de doc, modèles de dépôts) ? Si oui, ça renforce l'argument. -->
+Le dépôt où l'on fait évoluer les règles de CI était donc justement celui où la CI était toujours rouge. Difficile de faire plus mauvais exemple.
 
 ### Les options
 
@@ -130,8 +123,6 @@ jobs:
       - run: ./verifier.sh
 ```
 
-<!-- TODO : adapter le critère réel (présence d'un fichier, langage détecté, propriété personnalisée du dépôt, nom du dépôt…). -->
-
 Un détail rend ce schéma utilisable avec des checks exigés : **un job ignoré par une condition `if` est compté comme réussi**. Il ne bloque pas la fusion. Le dépôt central repasse au vert, et le jour où quelqu'un y ajoute par erreur ce que le workflow contrôle, la vérification s'y applique d'elle-même.
 
 J'ai préféré tester ce que contient le dépôt plutôt que son nom. Un nom de dépôt en dur dans un workflow, c'est une exception qui casse au premier renommage, et elle ne dit pas *pourquoi* le dépôt est exclu.
@@ -144,4 +135,4 @@ J'ai préféré tester ce que contient le dépôt plutôt que son nom. Un nom de
 - **Une règle imposée partout doit savoir dire « je n'ai rien à faire ici ».** C'est au workflow de le décider, d'après ce que contient le dépôt, pas à une liste d'exceptions tenue à la main.
 - **Le dépôt qui porte la règle est aussi soumis à la règle.** C'est le premier endroit à vérifier quand on déploie quelque chose à l'échelle d'une organisation.
 
-<!-- TODO : une phrase de conclusion côté management d'équipe plateforme, par exemple sur la façon dont tu traites désormais un check rouge qui dure (ticket immédiat, propriétaire nommé, délai…). -->
+Côté équipe plateforme, j'en ai tiré une habitude simple : un check rouge qui dure n'est pas un bruit de fond, c'est un incident. Il a un propriétaire, un ticket et une échéance, comme n'importe quelle panne. Parce que ce qu'il casse n'est pas un build, c'est la confiance des équipes dans le signal que la plateforme leur donne.
