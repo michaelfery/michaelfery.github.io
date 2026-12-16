@@ -10,7 +10,7 @@ tags: [IA, Claude, Méthode, Android, Tests, Bookfolio]
 
 Dans [l'article du 16 décembre](/2026/12/specifier-pour-un-agent-ce-qui-prescrit-ce-qui-decrit), j'ai posé une seule question à chaque scénario des user stories de [Bookfolio](/bookfolio/), mon app de suivi de lecture : **quel test échouerait si ce comportement cassait ?** La réponse se lisait dans le corps des tests, pas dans leur nom. Elle a fait apparaître des tests incapables d'échouer : deux sans aucune assertion, un autre qui compare des seuils à leurs propres constantes.
 
-Ces trois-là se voyaient à la lecture. Mais la lecture a une limite : elle dit qu'un test semble vide, ou qu'il semble complet, sans le prouver. [L'article du 6 janvier](/2027/01/ce-que-votre-agent-ne-sait-pas-que-votre-app-fait-deja) le disait à propos de l'inventaire des fonctionnalités : un script prouve qu'un test existe, pas qu'il échouerait.
+Ces trois-là se voyaient à la lecture. Mais la lecture a une limite : elle dit qu'un test semble vide, ou qu'il semble complet, sans le prouver. [L'article du 23 décembre](/2026/12/ce-que-votre-agent-ne-sait-pas-que-votre-app-fait-deja) le disait à propos de l'inventaire des fonctionnalités : un script prouve qu'un test existe, pas qu'il échouerait.
 
 La preuve tient en un geste : casser exprès le comportement qu'un test nomme, lancer le test, le regarder échouer, puis tout remettre en place. C'est le principe des tests de mutation, appliqué à la main. Cet article raconte le cas où ce geste m'a le plus appris : une migration de base de données, et un test qui la validait, resté vert face à une version d'elle qui vidait une table.
 
@@ -32,7 +32,7 @@ Trois lignes. Elles tournent une fois chez chaque utilisateur qui met à jour, e
 
 Le jour du retrait, la migration a été vérifiée à la main : la nouvelle version installée sur un émulateur par-dessus une vraie base en version 19, les trois tables disparues, les livres, les états de lecture et le journal intacts, l'app ouverte sans plantage. Puis plus rien. Aucun test du dépôt n'exécutait cette migration, ni aucune autre. Entre son commit et son premier test, il s'est écoulé 106 jours, et treize versions ont été taguées.
 
-Ce n'est pas propre à Bookfolio. L'inventaire d'[Almanac](/almanac/), dans l'article du 6 janvier, notait déjà : « La migration de la base a été vérifiée une seule fois, à la main, sur une vraie base. »
+Ce n'est pas propre à Bookfolio. L'inventaire d'[Almanac](/almanac/), dans l'article du 23 décembre, notait déjà : « La migration de la base a été vérifiée une seule fois, à la main, sur une vraie base. »
 
 Le relevé des stories l'a trouvée. Dans la story de la synchronisation, le scénario de mise à jour portait « aucun » dans sa colonne Test. Le voici tel qu'il est écrit dans le dépôt, sans accents :
 
