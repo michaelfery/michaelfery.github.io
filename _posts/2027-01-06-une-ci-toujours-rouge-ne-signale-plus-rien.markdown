@@ -5,7 +5,7 @@ title:  "Une CI toujours rouge ne signale plus rien"
 description: "Un check rouge en permanence apprend à ignorer le rouge. Deux causes que j'ai croisées, et les deux règles que j'en ai tirées."
 date:   2027-01-06 00:00:00.000 +01:00
 img: posts/ci-toujours-rouge-banner.png
-img-alt: "Une suite de commits tous en échec, puis un job de tests vert séparé du job annexe qui publie un commentaire"
+img-alt: "Une suite de commits tous en échec, puis un job de tests vert séparé du job annexe qui écrit"
 tags: [GitHub Actions, CI/CD, Gouvernance, Platform Engineering, Méthode]
 ---
 
@@ -17,63 +17,62 @@ J'ai croisé ce problème deux fois récemment, une fois sur mes projets perso, 
 
 ## Cas 1 : l'étape annexe qui n'a pas le bon droit
 
-Le workflow était classique : compiler, lancer les tests, puis publier un résumé dans la pull request. La dernière étape a besoin d'écrire dans la PR. Elle utilise donc le jeton fourni par GitHub Actions, avec le droit d'écriture sur les pull requests.
+Sur [Bookfolio](/bookfolio/), mon app de suivi de lecture, un workflow tourne à chaque push sur `main`. Un seul job, `verify`, enchaîne tout : tests de la logique de build, analyse, lint, tests unitaires, bundle de release. Sa dernière étape envoyait le graphe des dépendances à GitHub, pour que les alertes Dependabot voient aussi les dépendances transitives, celles qu'aucun fichier du projet ne cite.
 
-Et dans certains cas, ce droit n'existe tout simplement pas. Sur une PR ouverte par **Dependabot** ou depuis un **fork**, GitHub donne au workflow un jeton en lecture seule, quoi que dise le fichier. C'est voulu, et c'est une bonne chose : on ne veut pas qu'un code venu de l'extérieur puisse écrire dans le dépôt. Mais la conséquence est simple : l'étape de commentaire échoue, et comme elle fait partie du même job que les tests, **le job entier passe au rouge**.
+Cette étape a besoin d'écrire : l'API qui reçoit le graphe demande le droit `contents: write`. Or le workflow déclarait `contents: read` pour tous ses jobs. L'étape échouait donc avec `Resource not accessible by integration`, et comme elle faisait partie du même job que les tests, **le job entier passait au rouge**.
 
-Résultat, sur toutes les PR de mise à jour de dépendances, le check était rouge. Que les tests passent ou non. On a fini par fusionner ces PR « malgré le rouge », par habitude. Et une PR de mise à jour qui cassait réellement un test aurait eu exactement la même allure.
+Résultat : depuis sa création, le 27 août, ce workflow n'avait jamais été vert. Neuf exécutions, neuf échecs, jusqu'au 16 novembre. Sur celles que GitHub permet encore de relire, les tests passaient et seule cette dernière étape échouait. Pendant près de trois mois, un test cassé n'aurait rien changé à l'affichage : la croix rouge était déjà là.
+
+Ironie supplémentaire : l'étape qui gardait `main` au rouge devait alimenter les alertes de sécurité, et ni le graphe de dépendances ni les alertes Dependabot n'étaient activés sur le dépôt. Pendant tout ce temps, aucune alerte sur les dépendances ne pouvait arriver.
 
 ### Les options
 
-J'ai envisagé trois façons de m'en sortir :
+Trois options se présentaient :
 
-1. **Mettre `continue-on-error: true` sur l'étape de commentaire.** C'est la plus rapide, et c'est celle qu'on trouve partout. Mais elle cache l'échec au lieu de le traiter : le jour où le commentaire casse pour une autre raison, personne ne le saura.
-2. **Ne pas lancer l'étape quand le jeton est en lecture seule**, avec une condition sur l'auteur de la PR ou sur l'origine de la branche. Ça marche, mais la condition devient vite une liste d'exceptions à maintenir.
-3. **Séparer les responsabilités : un job qui vérifie, un job qui écrit.**
+1. **Donner `contents: write` à tout le workflow.** Une ligne à changer, mais tout ce qui compile et exécute le code du projet aurait alors reçu un jeton capable d'écrire dans le dépôt.
+2. **Retirer l'étape.** C'était le repli prévu si le graphe ne pouvait pas être activé : mieux vaut perdre le graphe que garder `main` rouge.
+3. **Sortir l'étape dans un job à part, le seul qui écrit.**
 
 J'ai retenu la troisième.
 
 ### La décision : isoler le droit d'écriture dans un job à part
 
-Le job qui compile et teste n'a besoin que de lire le code. C'est lui, et lui seul, qui porte le check que l'on exige avant de fusionner. Le droit d'écriture est déplacé dans un second job, qui dépend du premier et ne fait que publier.
+Les droits du jeton se donnent par workflow ou par job, jamais par étape. Une étape qui doit écrire ne peut pas recevoir ce droit seule : il lui faut son propre job. Voici le workflow corrigé, simplifié :
 
 ```yaml
 permissions:
-  contents: read            # par défaut, personne n'écrit
+  contents: read              # par défaut, personne n'écrit
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: ./build.sh && ./test.sh
-      # le résumé est produit ici, mais pas publié
-      - uses: actions/upload-artifact@v4
-        with:
-          name: resume
-          path: resume.md
+      - uses: actions/checkout@v5
+      # tests, analyse, lint, bundle de release
 
-  publier-resume:
-    needs: test
-    if: always()
+  dependency-graph:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      pull-requests: write  # le seul job qui écrit
+      contents: write         # le seul job qui écrit
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
         with:
-          name: resume
-      - run: gh pr comment "$PR" --body-file resume.md
-        env:
-          GH_TOKEN: {% raw %}${{ github.token }}{% endraw %}
-          PR: {% raw %}${{ github.event.pull_request.html_url }}{% endraw %}
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/dependency-submission@v4
 ```
 
-Pour les PR venues d'un fork, où même un job séparé ne reçoit pas le droit d'écriture, la même idée se prolonge avec un workflow distinct déclenché par `workflow_run`, qui s'exécute dans le contexte du dépôt et publie le résumé une fois les tests terminés.
+Le même jour, j'ai activé le graphe de dépendances et les alertes sur le dépôt. Le workflow est passé au vert le soir même.
 
-Désormais, sur une PR de Dependabot, le job `test` dit la vérité sur le code. Le job `publier-resume` peut échouer faute de droit, mais il n'est pas exigé pour fusionner, et son échec dit bien ce qu'il est : « je n'ai pas pu commenter », pas « le code est cassé ».
+Deux bénéfices au passage :
 
-Il y a un bénéfice de sécurité au passage : le droit d'écriture n'est plus accordé au job qui exécute le code de la PR, mais à un job qui se contente de publier un fichier.
+- **l'échec dit ce qu'il est** : si l'envoi du graphe casse un jour, c'est le job « Submit dependency graph » qui passera au rouge, pas `verify`. On saura tout de suite que le code n'est pas en cause ;
+- **le droit d'écriture est confiné** : il ne concerne plus qu'un job, qui ne tourne que sur `main`. Les tests, l'analyse et le bundle gardent un jeton en lecture seule.
+
+Et le graphe, enfin envoyé, a servi. Il a remonté 58 alertes, dont 55 concernaient des outils de build et de test, rien de ce qu'un utilisateur installe. Dans ce qui part vraiment dans l'application, il y avait une version ancienne de Guava, amenée par Firebase Analytics, et ses trois failles connues. Aucune ne touchait l'app, mais la mise à jour ne coûtait rien : elle a été faite le 20 novembre, et le graphe envoyé ne porte plus que ce qui part en production.
 
 ## Cas 2 : les workflows imposés à toute l'organisation
 
@@ -130,8 +129,8 @@ J'ai préféré tester ce que contient le dépôt plutôt que son nom. Un nom de
 ## Ce que j'en retiens
 
 - **Un check rouge en permanence est pire qu'un check absent.** Absent, on sait qu'on n'est pas protégé. Rouge en permanence, on croit l'être, et on a appris à ignorer exactement le signal qui devrait nous arrêter.
-- **Un check exigé ne doit échouer que pour une raison qui concerne le code.** Tout ce qui est annexe (publier, commenter, notifier) va dans un job à part, non exigé, avec ses propres droits.
-- **Le droit d'écriture est une responsabilité à part.** L'isoler dans un job dédié rend la CI plus lisible et plus sûre en même temps.
+- **Un check ne doit échouer que pour une raison qui concerne le code.** Tout ce qui est annexe (envoyer un graphe, publier, notifier) va dans un job à part, avec ses propres droits.
+- **Les droits se donnent par job, pas par étape.** Une étape qui doit écrire mérite son propre job : la CI devient plus lisible et plus sûre en même temps.
 - **Une règle imposée partout doit savoir dire « je n'ai rien à faire ici ».** C'est au workflow de le décider, d'après ce que contient le dépôt, pas à une liste d'exceptions tenue à la main.
 - **Le dépôt qui porte la règle est aussi soumis à la règle.** C'est le premier endroit à vérifier quand on déploie quelque chose à l'échelle d'une organisation.
 
