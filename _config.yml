@@ -29,6 +29,10 @@ plugins:
 
 future: false
 
+# Les articles sont datés à minuit, heure de Paris. Sans fuseau, GitHub Pages
+# construit en UTC et affiche la date de la veille.
+timezone: Europe/Paris
+
 permalink: '/:year/:month/:title'
 
 # QUESTIONS.md : notes de travail des pages d'app, jamais publiées
