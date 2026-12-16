@@ -60,7 +60,7 @@ Trois de ces contraintes sont devenues des vérifications qui font échouer le b
 
 Le deuxième projet est un compagnon de visionnage pour Android TV : il répond à « je lance quoi ce soir ? », ouvre l'épisode dans le bon service et le marque comme vu.
 
-L'idée de départ était un suivi entièrement automatique : l'app devinerait ce qui passe à l'écran. Elle n'a pas survécu aux premiers essais : on ne peut pas compter sur les services pour dire au système quel épisode ils lisent, et rien d'autre n'est lisible sans root. Ça ne se devine pas : ça se mesure, télé par télé, service par service.
+L'idée de départ était un suivi entièrement automatique : l'app devinerait ce qui passe à l'écran. Elle n'a pas survécu aux premiers essais : on ne peut pas compter sur les services pour dire au système quel épisode ils lisent, et rien d'autre n'est lisible sans root. Ça ne se devine pas : ça se mesure, selon le modèle de télé, selon les services.
 
 Le produit a donc pivoté avant la première ligne de code de l'app : c'est elle qui lance l'épisode, elle sait donc ce qui est regardé. J'ai écrit le cahier des charges à ce moment-là, après les essais, avec le statut « brouillon à valider ».
 
