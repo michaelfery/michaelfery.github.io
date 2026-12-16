@@ -142,20 +142,9 @@ Le même commit livrait une migration de base, de la version 20 à la 21. Aucune
 
 Un script de mutations ne casse que ce qu'on a pensé à casser. Le choix de la panne reste le vrai travail.
 
-## Les autres tests qui ne pouvaient pas échouer
+## Les trois tests du 16 décembre
 
-Les trois tests repérés à la lecture, racontés dans [l'article du 16 décembre](/2026/12/specifier-pour-un-agent-ce-qui-prescrit-ce-qui-decrit), ont été corrigés le même jour. Leur ticket posait le critère en Gherkin :
-
-```gherkin
-Scénario: Un test qui peut échouer
-  Étant donné un des tests listés
-  Quand le comportement qu'il nomme est cassé volontairement
-  Alors le test échoue
-```
-
-Chaque test corrigé a été lancé contre une implémentation cassée exprès : les seuils déplacés vers le haut et vers le bas, la progression enregistrée sans passer le livre en lecture, la wishlist sans son entrée de journal. Chacun échoue.
-
-En août, le retrait de la synchronisation avait déjà emporté quatre tests, verts à chaque exécution, qui ne couvraient rien de ce que fait l'app.
+Les trois tests repérés à la lecture et racontés dans [l'article du 16 décembre](/2026/12/specifier-pour-un-agent-ce-qui-prescrit-ce-qui-decrit) ont été corrigés le même jour, puis soumis au même geste : chacun a été lancé contre une implémentation cassée exprès, et chacun échoue.
 
 ## Ce que j'en retiens
 
