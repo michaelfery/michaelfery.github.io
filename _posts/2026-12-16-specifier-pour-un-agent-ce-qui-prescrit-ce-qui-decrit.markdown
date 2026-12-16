@@ -7,7 +7,7 @@ date:   2026-12-16 00:00:00.000 +01:00
 tags: [IA, Claude, Méthode, Android, Tests]
 ---
 
-Le spec-drivent-development ou développement piloté par les specs revient en force avec les agents de code : on écrit la spec, on la donne à l'agent, il code. Sur le papier, c'est simple. En pratique, « spec » recouvre des documents qui n'ont presque rien en commun.
+Le spec-driven development ou développement piloté par les specs revient en force avec les agents de code : on écrit la spec, on la donne à l'agent, il code. Sur le papier, c'est simple. En pratique, « spec » recouvre des documents qui n'ont presque rien en commun.
 
 En neuf mois, j'ai travaillé sur cinq projets perso avec Claude Code : trois apps Android publiées, [Bookfolio](/bookfolio/), [Almanac](/almanac/) et [Luciole](/luciole/), une app Android TV que je n'utilise que chez moi, et un prototype de balades à défis. Je n'avais aucun plan d'ensemble sur la façon de les spécifier. Après coup, j'en compte quatre, très différentes. Chacune a bien marché sur un projet et dérivé sur un autre.
 
