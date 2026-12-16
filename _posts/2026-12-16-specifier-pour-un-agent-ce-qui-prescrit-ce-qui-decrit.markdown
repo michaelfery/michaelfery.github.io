@@ -90,7 +90,7 @@ Puis une règle est venue, écrite dans le dépôt quand le backlog est passé d
 
 Les stories décrivent le comportement livré, en Gherkin. Un agent dédié, « Story Alignment », passe après la QA et met à jour les stories touchées ; une tâche ne peut pas être close si la documentation n'est pas alignée. Les stories ont vécu : celle de l'ajout par ISBN en est à sa dixième version.
 
-Almanac, mon app d'entretien du logement, a suivi le même mouvement sous une autre forme : un **inventaire des fonctionnalités**, une ligne par fonctionnalité avec le fichier à ouvrir et le test qui la protège. J'y consacre le prochain article, début janvier.
+Almanac, mon app d'entretien du logement, a suivi le même mouvement sous une autre forme : un **inventaire des fonctionnalités**, une ligne par fonctionnalité avec le fichier à ouvrir et le test qui la protège. J'y consacre le prochain article.
 
 ## Les quatre formes côte à côte
 
