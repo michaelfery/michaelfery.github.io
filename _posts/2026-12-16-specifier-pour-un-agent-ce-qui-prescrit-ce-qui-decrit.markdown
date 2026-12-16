@@ -7,9 +7,9 @@ date:   2026-12-16 00:00:00.000 +01:00
 tags: [IA, Claude, Méthode, Android, Tests]
 ---
 
-Le développement piloté par les specs revient en force avec les agents de code : on écrit la spec, on la donne à l'agent, il code. Sur le papier, c'est simple. En pratique, « spec » recouvre des documents qui n'ont presque rien en commun.
+Le spec-drivent-development ou développement piloté par les specs revient en force avec les agents de code : on écrit la spec, on la donne à l'agent, il code. Sur le papier, c'est simple. En pratique, « spec » recouvre des documents qui n'ont presque rien en commun.
 
-En neuf mois, j'ai mené cinq projets perso avec Claude Code : trois apps Android publiées, [Bookfolio](/bookfolio/), [Almanac](/almanac/) et [Luciole](/luciole/), une app Android TV que je n'utilise que chez moi, et un prototype de balades à défis. Je n'avais aucun plan d'ensemble sur la façon de les spécifier. Après coup, j'en compte quatre, très différentes. Chacune a bien marché sur un projet et dérivé sur un autre.
+En neuf mois, j'ai travaillé sur cinq projets perso avec Claude Code : trois apps Android publiées, [Bookfolio](/bookfolio/), [Almanac](/almanac/) et [Luciole](/luciole/), une app Android TV que je n'utilise que chez moi, et un prototype de balades à défis. Je n'avais aucun plan d'ensemble sur la façon de les spécifier. Après coup, j'en compte quatre, très différentes. Chacune a bien marché sur un projet et dérivé sur un autre.
 
 Cet article les compare. Il se termine par une question toute simple, posée à chaque scénario d'une app en production, qui a révélé en une passe des specs périmées, deux bugs et des tests incapables d'échouer.
 
@@ -42,9 +42,9 @@ L'agent lit un dossier de cadrage (brief produit, contraintes, périmètre du pr
 
 > Tu ne substitues jamais ton hypothèse à une décision produit non prise.
 
-Chaque réponse devient une décision courte (contexte, décision, conséquence) dans `docs/DECISIONS.md`. Une décision n'est jamais réécrite : une décision revue en crée une nouvelle, qui remplace l'ancienne. Le fichier en compte aujourd'hui 97. J'ai décrit le même principe, sous une autre forme, dans [« Tranché, Hypothèse, Ouvert »](/2026/12/journal-de-decisions-tranche-hypothese-ouvert).
+Chaque réponse devient une décision courte (contexte, décision, conséquence) dans `docs/DECISIONS.md`. Une décision n'est jamais réécrite : une décision revue en crée une nouvelle, qui remplace l'ancienne. Le fichier en compte aujourd'hui 97. J'ai décrit le même principe, sous une autre forme, dans l'article [« Tranché, Hypothèse, Ouvert »](/2026/12/journal-de-decisions-tranche-hypothese-ouvert).
 
-La pièce la plus intéressante est ailleurs : le tableau des contraintes non négociables a une colonne de plus que d'habitude.
+L'élément le plus intéressant est ailleurs : le tableau des contraintes non négociables a une colonne de plus que d'habitude.
 
 | # | Contrainte | Test de conformité |
 |---|---|---|
