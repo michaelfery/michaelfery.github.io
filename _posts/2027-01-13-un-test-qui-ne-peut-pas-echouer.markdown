@@ -10,7 +10,7 @@ tags: [IA, Claude, Méthode, Android, Tests, Bookfolio]
 
 Dans [l'article du 16 décembre](/2026/12/specifier-pour-un-agent-ce-qui-prescrit-ce-qui-decrit), j'ai posé une seule question à chaque scénario des user stories de [Bookfolio](/bookfolio/), mon app de suivi de lecture : **quel test échouerait si ce comportement cassait ?** La réponse se lisait dans le corps des tests, pas dans leur nom. Elle a fait apparaître des tests incapables d'échouer : deux sans aucune assertion, un autre qui compare des seuils à leurs propres constantes.
 
-Ces trois-là se voyaient à la lecture. Mais la lecture a une limite : elle dit qu'un test semble vide, ou qu'il semble complet, sans le prouver. [L'article du 23 décembre](/2026/12/ce-que-votre-agent-ne-sait-pas-que-votre-app-fait-deja) le disait à propos de l'inventaire des fonctionnalités : un script prouve qu'un test existe, pas qu'il échouerait.
+Ces trois-là se voyaient à la lecture. Mais la lecture a une limite : elle dit qu'un test semble vide, ou qu'il semble complet, sans le prouver. [L'article du 23 décembre](/2026/12/un-agent-de-code-sans-memoire-a-besoin-d-une-carte) le disait à propos de l'inventaire des fonctionnalités : un script prouve qu'un test existe, pas qu'il échouerait.
 
 La preuve tient en un geste : casser exprès le comportement qu'un test nomme, lancer le test, le regarder échouer, puis tout remettre en place. C'est le principe des tests de mutation, appliqué à la main. Cet article raconte le cas où ce geste m'a le plus appris : une migration de base de données, et un test qui la validait, resté vert face à une version d'elle qui vidait une table.
 
