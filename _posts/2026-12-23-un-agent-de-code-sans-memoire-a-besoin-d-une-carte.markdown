@@ -2,7 +2,7 @@
 layout: post
 topics: [IA]
 app: almanac
-title:  "Ce que votre agent de code ne sait pas que votre app fait déjà"
+title:  "Un agent de code sans mémoire a besoin d'une carte"
 description: "Un agent de code ouvre chaque session sans mémoire. L'inventaire des fonctionnalités est la carte que je lui donne, et c'est lui qui la tient à jour."
 date:   2026-12-23 00:00:00.000 +01:00
 tags: [IA, Claude, Méthode, Android, Tests, Almanac]
