@@ -32,7 +32,7 @@ Trois lignes. Elles tournent une fois chez chaque utilisateur qui met à jour, e
 
 Le jour du retrait, la migration a été vérifiée à la main : la nouvelle version installée sur un émulateur par-dessus une vraie base en version 19, les trois tables disparues, les livres, les états de lecture et le journal intacts, l'app ouverte sans plantage. Puis plus rien. Aucun test du dépôt n'exécutait cette migration, ni aucune autre. Entre son commit et son premier test, il s'est écoulé 106 jours, et treize versions ont été taguées.
 
-Ce n'est pas propre à Bookfolio. L'inventaire d'[Almanac](/almanac/), dans l'article du 23 décembre, notait déjà : « La migration de la base a été vérifiée une seule fois, à la main, sur une vraie base. »
+Ce n'est pas propre à Bookfolio. L'article du 23 décembre relevait déjà la même chose dans l'inventaire d'[Almanac](/almanac/) : sa migration n'avait été vérifiée qu'une fois, à la main, sur une vraie base, et aucun test ne l'exécutait.
 
 Le relevé des stories l'a trouvée. Dans la story de la synchronisation, le scénario de mise à jour portait « aucun » dans sa colonne Test. Le voici tel qu'il est écrit dans le dépôt, sans accents :
 
@@ -60,8 +60,8 @@ Le premier test migre la base avec `MigrationTestHelper`, l'outil de test de mig
 ```kotlin
 helper.createDatabase(DB_NAME, 19).use { it.insertVersion19Library() }
 
-// Validates every table, column and index against app/schemas/.../20.json, and that the
-// tables 20 no longer declares are gone.
+// Validates every table, column and index against app/schemas/.../20.json,
+// and that the tables 20 no longer declares are gone.
 helper.runMigrationsAndValidate(
     DB_NAME,
     20,
@@ -75,9 +75,10 @@ Chaque table, chaque colonne, chaque index, et l'absence des tables retirées. �
 Le second ouvre la base comme l'app au démarrage, puis relit tout par les mêmes accès que l'app :
 
 ```kotlin
-// Opened as the app opens it at startup: Room runs the migration, then checks the result
-// against the entities compiled into the app.
-val database = Room.databaseBuilder(context, BookfolioDatabase::class.java, DB_NAME)
+// Opened as the app opens it at startup: Room runs the migration,
+// then checks the result against the entities compiled into the app.
+val database = Room
+    .databaseBuilder(context, BookfolioDatabase::class.java, DB_NAME)
     .addMigrations(BookfolioDatabaseMigrations.MIGRATION_19_20)
     .build()
 
@@ -136,7 +137,7 @@ Une mutation prouve qu'un test voit *cette* panne. Elle ne dit rien des autres, 
 
 ## Du geste au script
 
-Deux jours plus tard, sur une autre fonctionnalité (suggérer un type pour chaque livre : roman, BD, manga…), l'agent a transformé le geste en script. Quinze mutations, chacune remplaçant un bout de code par une version fausse : une limite de pages changée, l'ordre de traitement inversé, une erreur de quota qui classe le livre au lieu de le garder pour un nouvel essai. Pour chacune, le script lance les tests visés et note si l'un d'eux échoue. Les quinze ont été attrapées.
+Le 15 décembre, sur une autre fonctionnalité (suggérer un type pour chaque livre : roman, BD, manga…), l'agent a transformé le geste en script. Quinze mutations, chacune remplaçant un bout de code par une version fausse : une limite de pages changée, l'ordre de traitement inversé, une erreur de quota qui classe le livre au lieu de le garder pour un nouvel essai. Pour chacune, le script lance les tests visés et note si l'un d'eux échoue. Les quinze ont été attrapées.
 
 Le même commit livrait une migration de base, de la version 20 à la 21. Aucune des quinze mutations ne la visait.
 
@@ -144,7 +145,7 @@ Un script de mutations ne casse que ce qu'on a pensé à casser. Le choix de la 
 
 ## Les trois tests du 16 décembre
 
-Les trois tests repérés à la lecture et racontés dans [l'article du 16 décembre](/2026/12/specifier-pour-un-agent-ce-qui-prescrit-ce-qui-decrit) ont été corrigés le même jour, puis soumis au même geste : chacun a été lancé contre une implémentation cassée exprès, et chacun échoue.
+Les trois tests repérés à la lecture et racontés dans [l'article du 16 décembre](/2026/12/specifier-pour-un-agent-ce-qui-prescrit-ce-qui-decrit) ont été corrigés le 13 décembre, le jour même du relevé, puis soumis au même geste : chacun a été lancé contre une implémentation cassée exprès, et chacun échoue.
 
 ## Ce que j'en retiens
 
