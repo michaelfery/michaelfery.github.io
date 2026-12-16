@@ -107,7 +107,7 @@ La dernière case est restée vide pendant des mois. C'est elle qui a fini par p
 
 Les stories de Bookfolio décrivaient le comportement livré, et un agent les tenait à jour. Mais leur Gherkin n'est pas exécuté, et presque aucune ne citait de test. Rien ne disait si une story était encore vraie.
 
-J'ai donc posé une seule question à chaque scénario : **quel test échouerait si ce comportement cassait ?** Pas le test dont le nom ressemble, celui qui échouerait vraiment, lu dans son corps. Plusieurs agents ont fait le relevé en parallèle, story par story, et un petit script vérifie le format : une ligne par scénario, un test cité qui existe, le bon type.
+J'ai donc posé une seule question à chaque scénario : **quel test échouerait si ce comportement cassait ?** Pas le test dont le nom ressemble, celui qui échouerait vraiment, lu dans son corps. Plusieurs agents ont fait le relevé en parallèle, story par story, avec un abonnement Claude qui prend cher, et un petit script vérifie le format : une ligne par scénario, un test cité qui existe, le bon type.
 
 Sur 203 scénarios :
 
@@ -140,7 +140,7 @@ Par rapport à la typologie de Böckeler, mes projets sont *spec-first* au dépa
 Quatre règles, valables quelle que soit la forme choisie :
 
 1. **Chaque document a un seul rôle.** Pourquoi (les décisions), ce qui reste à faire (les issues), ce qui existe (la description), ce qu'on a constaté (le journal). Un document qui mélange deux rôles finit par mentir sur l'un des deux.
-2. **Une contrainte n'est spécifiée que si un test échoue quand on la viole.** Le reste est une intention.
+2. **Une contrainte n'est spécifiée que si un test échoue quand on ne la respecte pas.** Le reste est une intention.
 3. **Un document écrit avant le code dit quand il cesse d'être vrai.** Un statut, une date, un « remplacé par ». Sinon l'agent le lira comme actuel.
 4. **Une description dit quel test la protège**, et écrit « aucun » quand il n'y en a pas.
 
