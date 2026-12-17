@@ -29,7 +29,7 @@ Quand on crée un dépôt depuis un modèle, GitHub copie le contenu de la branc
 | Les webhooks et les clés de déploiement | Non copiés |
 | Les options de fusion, les étiquettes, la description, les sujets | Non copiés : on retrouve les valeurs par défaut |
 
-Le modèle transmet donc le *contenu* d'un dépôt conforme, mais aucune des *règles* qui le rendaient conforme. Les workflows de CI arrivent bien, mais rien n'oblige à ce qu'ils passent avant de fusionner. Les fichiers qui décrivent l'application arrivent bien, mais l'équipe qui doit y travailler n'a pas d'accès.
+Le modèle transmet donc le *contenu* d'un dépôt conforme, mais aucune des *règles* qui le rendaient conforme. Les workflows de CI arrivent bien, mais rien n'oblige à ce qu'ils passent avant de fusionner. Les fichiers qui décrivent l'application arrivent bien, mais l'équipe qui doit y travailler n'a pas ses accès.
 
 ## Le cas qui bloque tout
 
