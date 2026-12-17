@@ -11,7 +11,7 @@ tags: [GitHub, Gouvernance, Platform Engineering, Golden path]
 
 Sur une plateforme, le **dépôt modèle** est l'un des premiers outils qu'on met en place. On prépare un dépôt de référence avec la bonne arborescence, les workflows de CI, le fichier de configuration de l'application, un README à compléter, et on le marque comme modèle. Les équipes cliquent sur « Use this template », et elles partent d'un dépôt propre et conforme.
 
-C'est du moins ce qu'on croit. Car un modèle de dépôt copie **des fichiers**. Il ne copie pas **des réglages**. Et une bonne partie de ce qui fait qu'un dépôt est « conforme » n'est pas dans ses fichiers.
+C'est du moins ce qu'on croit. Un modèle de dépôt copie **des fichiers**, pas **des réglages**. Et une bonne partie de ce qui fait qu'un dépôt est « conforme » n'est pas dans ses fichiers.
 
 Je l'ai appris de la façon habituelle : un dépôt tout neuf, créé depuis le modèle, sur lequel aucune pull request ne pouvait être fusionnée.
 
@@ -23,7 +23,7 @@ Quand on crée un dépôt depuis un modèle, GitHub copie le contenu de la branc
 |---|---|
 | Les protections de branche et les rulesets du dépôt | Non copiés : la branche principale du nouveau dépôt n'est protégée par rien |
 | Les checks obligatoires avant fusion | Non copiés, puisqu'ils font partie des protections |
-| Les accès des équipes et des collaborateurs | Non copiés : seul le créateur a la main |
+| Les accès des équipes et des collaborateurs | Non copiés : seuls comptent le créateur et les accès que l'organisation donne à tous ses dépôts |
 | Les secrets, variables et environnements | Non copiés : les workflows sont là, mais ce dont ils ont besoin pour tourner ne l'est pas |
 | Les applications GitHub installées | Non copiées si l'application est installée dépôt par dépôt |
 | Les webhooks et les clés de déploiement | Non copiés |
@@ -37,7 +37,7 @@ L'oubli le plus visible n'est pas celui qui laisse passer quelque chose. C'est c
 
 Une partie des règles ne vit pas dans le dépôt, mais au niveau de l'organisation. Un ruleset d'organisation peut exiger, sur tous les dépôts, qu'un check donné soit vert avant toute fusion. Ce check est souvent fourni par une **application** : un outil d'analyse de code, de sécurité ou de qualité, qui publie son résultat sur chaque pull request.
 
-Or si cette application est installée dépôt par dépôt, le nouveau dépôt ne l'a pas. La règle, elle, s'applique dès sa création. Résultat : chaque pull request attend un check que personne ne viendra jamais publier. Pas de rouge, pas de message d'erreur explicite, juste un « en attente » qui ne se termine pas. Et une équipe qui conclut, assez logiquement, que la plateforme est cassée.
+Or si cette application est installée dépôt par dépôt, le nouveau dépôt ne l'a pas. La règle, elle, s'applique dès sa création. Résultat : chaque pull request attend un check que personne ne viendra jamais publier. Pas de rouge, pas de message d'erreur explicite : le check reste marqué « Expected », avec la mention « Waiting for status to be reported », et rien ne vient jamais. Et une équipe qui conclut, assez logiquement, que la plateforme est cassée.
 
 C'est la version silencieuse du problème que je décrivais dans [l'article sur la CI toujours rouge](/2027/01/une-ci-toujours-rouge-ne-signale-plus-rien) : un check qui ne dit rien sur le code. Sauf qu'ici, au lieu d'apprendre à l'ignorer, on ne peut plus rien fusionner du tout.
 
@@ -56,7 +56,7 @@ J'ai retenu la troisième, complétée par la deuxième pour ce qui ne peut vrai
 Le principe est simple : **une règle qui doit s'appliquer à tous les dépôts ne doit pas dépendre de la façon dont un dépôt a été créé**.
 
 - **Les protections passent en rulesets d'organisation.** Un dépôt créé depuis le modèle, depuis zéro ou par import est protégé de la même façon dès sa première seconde.
-- **Le ciblage passe par des propriétés personnalisées** plutôt que par une liste de noms de dépôts. Une règle s'applique aux dépôts qui déclarent tel type ou tel niveau de criticité, et un nouveau dépôt rejoint la bonne catégorie en remplissant une propriété, pas en attendant qu'on modifie la règle.
+- **Le ciblage passe par des propriétés personnalisées** plutôt que par une liste de noms de dépôts. Une règle s'applique aux dépôts qui déclarent tel type ou tel niveau de criticité, et un nouveau dépôt rejoint la bonne catégorie en remplissant une propriété, pas en attendant qu'on modifie la règle. Pour qu'aucun dépôt neuf n'y échappe, la propriété est obligatoire et a une valeur par défaut.
 - **Les applications dont dépend un check obligatoire sont installées sur tous les dépôts**, pas sur une sélection. Une règle qui exige le check d'une application doit avoir la garantie que cette application est présente partout où la règle s'applique. Sinon, la règle et l'installation doivent cibler exactement le même périmètre.
 - **Les accès passent par les équipes et les rôles de l'organisation**, avec un accès de base défini au niveau de l'organisation, plutôt que par des ajouts dépôt par dépôt.
 - **Ce qui reste propre à un dépôt** (les secrets de l'application, ses environnements de déploiement) est créé par l'automatisation qui crée le dépôt, au même moment, et pas par une étape manuelle qui suit.
