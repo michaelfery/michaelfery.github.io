@@ -34,7 +34,7 @@ Le jour du retrait, la migration a été vérifiée à la main : la nouvelle ver
 
 Ce n'est pas propre à Bookfolio. L'article du 23 décembre relevait déjà la même chose dans l'inventaire d'[Almanac](/almanac/) : sa migration n'avait été vérifiée qu'une fois, à la main, sur une vraie base, et aucun test ne l'exécutait.
 
-Le relevé des stories l'a trouvée. Dans la story de la synchronisation, le scénario de mise à jour portait « aucun » dans sa colonne Test. Le voici tel qu'il est écrit dans le dépôt, sans accents :
+Le relevé des stories l'a trouvée. Dans la story de la synchronisation, le scénario de mise à jour portait « aucun » dans sa colonne Test. Le voici tel qu'il est écrit dans le dépôt, sans accents :
 
 ```gherkin
 Scenario: Mise a jour depuis une version anterieure
@@ -48,7 +48,7 @@ Gardez en tête ses deux dernières lignes. Elles font deux promesses différent
 
 ## Deux tests : la structure et les données
 
-Le ticket ouvert après le relevé demandait deux scénarios : « Les données survivent à la migration » et « Le schéma obtenu est le schéma 20 ». L'agent a écrit les deux tests dans le même fichier. Ils partent de la même base, construite en version 19 à partir du schéma exporté et remplie d'une petite bibliothèque :
+Le ticket ouvert après le relevé demandait deux scénarios : « Les données survivent à la migration » et « Le schéma obtenu est le schéma 20 ». L'agent a écrit les deux tests dans le même fichier. Ils partent de la même base, construite en version 19 à partir du schéma exporté et remplie d'une petite bibliothèque :
 
 - un livre, et son état de lecture : statut, progression, note, possession, note personnelle ;
 - une collection qui le contient ;
@@ -70,7 +70,7 @@ helper.runMigrationsAndValidate(
 )
 ```
 
-Chaque table, chaque colonne, chaque index, et l'absence des tables retirées. À la lecture, ce test a l'air de tout couvrir. La colonne Test de la story n'en demandait d'ailleurs pas plus : « test instrumenté avec `MigrationTestHelper` sur `MIGRATION_19_20` et les schémas exportés ». Rien n'y parlait des données.
+Chaque table, chaque colonne, chaque index, et l'absence des tables retirées. À la lecture, ce test a l'air de tout couvrir. La colonne Test de la story n'en demandait d'ailleurs pas plus : « test instrumenté avec `MigrationTestHelper` sur `MIGRATION_19_20` et les schémas exportés ». Rien n'y parlait des données.
 
 Le second ouvre la base comme l'app au démarrage, puis relit tout par les mêmes accès que l'app :
 
@@ -94,7 +94,7 @@ Les deux passent sur un téléphone. Deux tests verts : on pourrait s'arrêter l
 
 ## Casser exprès
 
-L'agent ne s'est pas arrêté là. Le ticket ne demandait rien de plus, et mes instructions non plus. Il a pourtant fait une contre-épreuve avant de committer, annoncée en une phrase : une migration qui viderait la table des états de lecture, « schéma correct, données perdues », doit faire échouer le test de données.
+L'agent ne s'est pas arrêté là. Le ticket ne demandait rien de plus, et mes instructions non plus. Il a pourtant fait une contre-épreuve avant de committer, annoncée en une phrase : une migration qui viderait la table des états de lecture, « schéma correct, données perdues », doit faire échouer le test de données.
 
 La mutation tient en une ligne, ajoutée après le dernier `DROP` :
 
@@ -116,7 +116,7 @@ Le test de données échoue. La validation de schéma reste verte.
 
 Rien d'étonnant, une fois qu'on l'a vu : elle compare une structure. Une table vidée garde ses colonnes et ses index, et pour elle rien n'a changé. Revenez au scénario : le test de schéma vérifie la ligne `Then`, les tables retirées ont disparu. Il ignore la ligne `And`, les données restent intactes. C'est pourtant la seconde que l'utilisateur remarquerait.
 
-L'aller-retour complet, compilation et exécution sur le téléphone comprises, a pris moins d'une demi-minute. Le message du commit garde la conclusion : « *the schema check alone would miss lost data* ».
+L'aller-retour complet, compilation et exécution sur le téléphone comprises, a pris moins d'une demi-minute. Le message du commit garde la conclusion : « *the schema check alone would miss lost data* ».
 
 ## Ce que je n'ai pas vécu, et ce que j'aurais eu
 
@@ -131,7 +131,7 @@ C'est toute la différence entre les deux méthodes. La lecture repère les test
 Une mutation prouve qu'un test voit *cette* panne. Elle ne dit rien des autres, et la liste de celles que personne n'a essayées est longue.
 
 - **Une seule mutation.** Vider les collections ou le journal n'a pas été essayé.
-- **La liste des migrations.** Le test de données déclare lui-même la migration qu'il lance. Si elle manquait à la liste de l'app, rien ne le verrait. C'est une déduction tirée du code, qu'aucune mutation n'a vérifiée, et la story l'écrit : le scénario est protégé « en partie ». Dans le décompte des stories, il est passé de « sans test » à « en partie » : 89 scénarios sans test au lieu de 90, et toujours 19 entièrement protégés.
+- **La liste des migrations.** Le test de données déclare lui-même la migration qu'il lance. Si elle manquait à la liste de l'app, rien ne le verrait. C'est une déduction tirée du code, qu'aucune mutation n'a vérifiée, et la story l'écrit : le scénario est protégé « en partie ». Dans le décompte des stories, il est passé de « sans test » à « en partie » : 89 scénarios sans test au lieu de 90, et toujours 19 entièrement protégés.
 - **Une liste tenue à la main.** Deux jours plus tard, deux nouvelles migrations sont arrivées, et il a fallu allonger à chaque fois la liste écrite dans le test. Chacune a reçu sa propre paire de tests, données et schéma. Je ne trouve trace d'une contre-épreuve sur aucune des deux.
 - **Hors de la CI.** Ces tests demandent un appareil. Aucun workflow ne les lance ; le script de vérification locale le fait quand un téléphone est branché.
 
@@ -151,7 +151,7 @@ Les trois tests repérés à la lecture et racontés dans [l'article du 16 déce
 
 **Lire un test permet de le soupçonner ; le casser permet de le juger.** La lecture trouve les tests sans assertion. Elle ne trouve pas un test complet qui regarde au mauvais endroit : celui-là a l'air plein.
 
-**La mutation utile est celle qui sépare.** Une panne que tous les tests attrapent ne dit rien. « Schéma correct, données perdues » a été choisie pour passer entre les deux tests, et c'est ce qui a montré lequel protégeait vraiment l'utilisateur.
+**La mutation utile est celle qui sépare.** Une panne que tous les tests attrapent ne dit rien. « Schéma correct, données perdues » a été choisie pour passer entre les deux tests, et c'est ce qui a montré lequel protégeait vraiment l'utilisateur.
 
 **Avec un agent, le geste ne coûte presque rien.** Moins d'une demi-minute ici, sans que je le demande. L'agent qui vient d'écrire le test a tout le contexte pour le casser avant de le livrer. Ce qui reste à l'humain, c'est de lire ce que la contre-épreuve n'a pas cassé.
 
