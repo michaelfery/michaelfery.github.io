@@ -9,7 +9,7 @@ img-alt: "Une suite de commits tous en échec, puis un job de tests vert sépar�
 tags: [GitHub Actions, CI/CD, Gouvernance, Platform Engineering, Méthode]
 ---
 
-Il y a une petite croix rouge que tout le monde a appris à ne plus voir. Elle est à côté du dernier commit de la branche principale, sur la liste des pull requests, dans la notification du matin. Elle y est depuis des semaines. « Ah, ça, c'est normal, c'est le check machin, il est toujours rouge. »
+Il y a une petite croix rouge que tout le monde a appris à ne plus voir. Elle est à côté du dernier commit de la branche principale, sur la liste des pull requests, dans la notification du matin. Elle y est depuis des semaines. « Ah, ça, c'est normal, c'est le check machin, il est toujours rouge. »
 
 Ce jour-là, la CI a cessé de faire son travail. Pas parce qu'elle a cassé, mais parce qu'elle ne dit plus rien : un signal qui est toujours allumé ne porte aucune information. Et le jour où un vrai test casse, la croix rouge a exactement la même tête que celle de la veille.
 
@@ -69,7 +69,7 @@ Le même jour, j'ai activé le graphe de dépendances et les alertes sur le dép
 
 Deux bénéfices au passage :
 
-- **l'échec dit ce qu'il est** : si l'envoi du graphe casse un jour, c'est le job « Submit dependency graph » qui passera au rouge, pas `verify`. On saura tout de suite que le code n'est pas en cause ;
+- **l'échec dit ce qu'il est** : si l'envoi du graphe casse un jour, c'est le job « Submit dependency graph » qui passera au rouge, pas `verify`. On saura tout de suite que le code n'est pas en cause ;
 - **le droit d'écriture est confiné** : il ne concerne plus qu'un job, qui ne tourne que sur `main`. Les tests, l'analyse et le bundle gardent un jeton en lecture seule.
 
 Et le graphe, enfin envoyé, a servi. Il a remonté 58 alertes, dont 55 concernaient des outils de build et de test, rien de ce qu'un utilisateur installe. Dans ce qui part vraiment dans l'application, il y avait une version ancienne de Guava, amenée par Firebase Analytics, et ses trois failles connues. Aucune ne touchait l'app, mais la mise à jour ne coûtait rien : elle a été faite le 20 novembre, et le graphe envoyé ne porte plus que ce qui part en production.
@@ -87,7 +87,7 @@ Le dépôt où l'on fait évoluer les règles de CI était donc justement celui 
 ### Les options
 
 1. **Exclure le dépôt central de la règle**, dans la cible du ruleset. Simple, mais c'est une exception de plus à maintenir, et elle ne couvre que ce dépôt-là.
-2. **Ne pas déclencher le workflow sur ce dépôt**, avec un filtre de chemins ou d'événements. Les déclencheurs ne savent pas exprimer « partout sauf ici » de façon fiable.
+2. **Ne pas déclencher le workflow sur ce dépôt**, avec un filtre de chemins ou d'événements. Les déclencheurs ne savent pas exprimer « partout sauf ici » de façon fiable.
 3. **Faire vérifier au workflow qu'il est à sa place avant de faire quoi que ce soit.**
 
 J'ai retenu la troisième, encore une fois parce qu'elle met la règle au bon endroit : c'est le workflow qui sait ce qu'il vérifie, donc c'est lui qui sait s'il a quelque chose à vérifier.
@@ -131,7 +131,7 @@ J'ai préféré tester ce que contient le dépôt plutôt que son nom. Un nom de
 - **Un check rouge en permanence est pire qu'un check absent.** Absent, on sait qu'on n'est pas protégé. Rouge en permanence, on croit l'être, et on a appris à ignorer exactement le signal qui devrait nous arrêter.
 - **Un check ne doit échouer que pour une raison qui concerne le code.** Tout ce qui est annexe (envoyer un graphe, publier, notifier) va dans un job à part, avec ses propres droits.
 - **Les droits se donnent par job, pas par étape.** Une étape qui doit écrire mérite son propre job : la CI devient plus lisible et plus sûre en même temps.
-- **Une règle imposée partout doit savoir dire « je n'ai rien à faire ici ».** C'est au workflow de le décider, d'après ce que contient le dépôt, pas à une liste d'exceptions tenue à la main.
+- **Une règle imposée partout doit savoir dire « je n'ai rien à faire ici ».** C'est au workflow de le décider, d'après ce que contient le dépôt, pas à une liste d'exceptions tenue à la main.
 - **Le dépôt qui porte la règle est aussi soumis à la règle.** C'est le premier endroit à vérifier quand on déploie quelque chose à l'échelle d'une organisation.
 
 Côté équipe plateforme, j'en ai tiré une habitude simple : un check rouge qui dure n'est pas un bruit de fond, c'est un incident. Il a un propriétaire, un ticket et une échéance, comme n'importe quelle panne. Parce que ce qu'il casse n'est pas un build, c'est la confiance des équipes dans le signal que la plateforme leur donne.

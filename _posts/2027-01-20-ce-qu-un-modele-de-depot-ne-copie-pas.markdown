@@ -9,9 +9,9 @@ img-alt: "Un dépôt modèle avec ses fichiers, un cadenas, une roue crantée et
 tags: [GitHub, Gouvernance, Platform Engineering, Golden path]
 ---
 
-Sur une plateforme, le **dépôt modèle** est l'un des premiers outils qu'on met en place. On prépare un dépôt de référence avec la bonne arborescence, les workflows de CI, le fichier de configuration de l'application, un README à compléter, et on le marque comme modèle. Les équipes cliquent sur « Use this template », et elles partent d'un dépôt propre et conforme.
+Sur une plateforme, le **dépôt modèle** est l'un des premiers outils qu'on met en place. On prépare un dépôt de référence avec la bonne arborescence, les workflows de CI, le fichier de configuration de l'application, un README à compléter, et on le marque comme modèle. Les équipes cliquent sur « Use this template », et elles partent d'un dépôt propre et conforme.
 
-C'est du moins ce qu'on croit. Un modèle de dépôt copie **des fichiers**, pas **des réglages**. Et une bonne partie de ce qui fait qu'un dépôt est « conforme » n'est pas dans ses fichiers.
+C'est du moins ce qu'on croit. Un modèle de dépôt copie **des fichiers**, pas **des réglages**. Et une bonne partie de ce qui fait qu'un dépôt est « conforme » n'est pas dans ses fichiers.
 
 Je l'ai appris de la façon habituelle : un dépôt tout neuf, créé depuis le modèle, sur lequel aucune pull request ne pouvait être fusionnée.
 
@@ -37,7 +37,7 @@ L'oubli le plus visible n'est pas celui qui laisse passer quelque chose. C'est c
 
 Une partie des règles ne vit pas dans le dépôt, mais au niveau de l'organisation. Un ruleset d'organisation peut exiger, sur tous les dépôts, qu'un check donné soit vert avant toute fusion. Ce check est souvent fourni par une **application** : un outil d'analyse de code, de sécurité ou de qualité, qui publie son résultat sur chaque pull request.
 
-Or si cette application est installée dépôt par dépôt, le nouveau dépôt ne l'a pas. La règle, elle, s'applique dès sa création. Résultat : chaque pull request attend un check que personne ne viendra jamais publier. Pas de rouge, pas de message d'erreur explicite : le check reste marqué « Expected », avec la mention « Waiting for status to be reported », et rien ne vient jamais. Et une équipe qui conclut, assez logiquement, que la plateforme est cassée.
+Or si cette application est installée dépôt par dépôt, le nouveau dépôt ne l'a pas. La règle, elle, s'applique dès sa création. Résultat : chaque pull request attend un check que personne ne viendra jamais publier. Pas de rouge, pas de message d'erreur explicite : le check reste marqué « Expected », avec la mention « Waiting for status to be reported », et rien ne vient jamais. Et une équipe qui conclut, assez logiquement, que la plateforme est cassée.
 
 C'est la version silencieuse du problème que je décrivais dans [l'article sur la CI toujours rouge](/2027/01/une-ci-toujours-rouge-ne-signale-plus-rien) : un check qui ne dit rien sur le code. Sauf qu'ici, au lieu d'apprendre à l'ignorer, on ne peut plus rien fusionner du tout.
 
