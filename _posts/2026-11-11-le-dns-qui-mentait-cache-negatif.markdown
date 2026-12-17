@@ -41,7 +41,7 @@ $ dig +short www.mfery.dev CNAME @aisha.ns.cloudflare.com
                                    ← rien
 ```
 
-Les AAAA étaient là. Les A, le CNAME et le TXT, non. Conclusion évidente : j'avais oublié de cliquer sur « Save » pour une partie des enregistrements.
+Les AAAA étaient là. Les A, le CNAME et le TXT, non. Conclusion évidente : j'avais oublié de cliquer sur « Save » pour une partie des enregistrements.
 
 Sauf que le tableau de bord Cloudflare les montrait tous, bien enregistrés.
 
@@ -57,7 +57,7 @@ $ curl -s -H 'accept: application/dns-json' \
   {"name":"mfery.dev","type":1,"TTL":300,"data":"185.199.108.153"}, ...]}
 ```
 
-Tout était là : les quatre A, le CNAME, le TXT. Le DNS « classique », sur le port 53, et le DNS par HTTPS ne voyaient donc pas le même monde. Et le site répondait parfaitement en 4G sur mon téléphone.
+Tout était là : les quatre A, le CNAME, le TXT. Le DNS « classique », sur le port 53, et le DNS par HTTPS ne voyaient donc pas le même monde. Et le site répondait parfaitement en 4G sur mon téléphone.
 
 ## Deuxième indice : quelqu'un répond à la place des autres
 
@@ -68,7 +68,7 @@ $ dig google.com A @8.8.8.8 | grep flags
 ;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, ...
 ```
 
-`aa` signifie *authoritative answer* : « je suis le serveur officiel de ce domaine ». Un résolveur public comme celui de Google ne met **jamais** ce drapeau pour `google.com`, et encore moins pour `mfery.dev`. Même chose avec `1.1.1.1`, `9.9.9.9` et le serveur de Cloudflare.
+`aa` signifie *authoritative answer* : « je suis le serveur officiel de ce domaine ». Un résolveur public comme celui de Google ne met **jamais** ce drapeau pour `google.com`, et encore moins pour `mfery.dev`. Même chose avec `1.1.1.1`, `9.9.9.9` et le serveur de Cloudflare.
 
 Le test décisif : interroger une adresse qui n'existe pas. `192.0.2.1` fait partie d'une plage réservée à la documentation, rien ne doit y répondre.
 
@@ -105,7 +105,7 @@ Le scénario devient limpide :
 
 1. Au tout début de la migration, **avant** que je crée quoi que ce soit, Claude a vérifié l'état du domaine avec un `dig mfery.dev A`. Réponse : rien, ce qui était vrai à ce moment-là.
 2. Le relais a mis cette absence en cache pour 30 minutes.
-3. J'ai créé les enregistrements. Toutes les requêtes IPv4 suivantes ont reçu la réponse mémorisée : « pas d'adresse ».
+3. J'ai créé les enregistrements. Toutes les requêtes IPv4 suivantes ont reçu la réponse mémorisée : « pas d'adresse ».
 4. Les AAAA, eux, n'avaient **jamais** été demandés avant leur création. Rien en cache, donc une vraie réponse, à jour. Même logique pour le TXT, demandé une fois avant que je l'ajoute, et resté vide.
 
 D'où le tableau incohérent du début : chaque enregistrement était juste ou faux selon qu'on l'avait interrogé trop tôt ou non.
@@ -114,7 +114,7 @@ D'où le tableau incohérent du début : chaque enregistrement était juste ou f
 
 Sur mon Mac tournent un antivirus et un client VPN, deux candidats crédibles pour intercepter le DNS. La réponse est venue du téléphone : **sur le Wi-Fi de la maison, il voyait la même chose ; en 4G, tout fonctionnait**.
 
-Le relais est donc commun à tous les appareils du Wi-Fi : c'est **la box**. Elle intercepte tout ce qui sort sur le port 53, y compris les requêtes adressées à Google ou Cloudflare, et y répond depuis son cache. Les temps de réponse allaient dans le même sens : environ 6 ms pour une « requête à Google », pour 3 ms de ping vers la box.
+Le relais est donc commun à tous les appareils du Wi-Fi : c'est **la box**. Elle intercepte tout ce qui sort sur le port 53, y compris les requêtes adressées à Google ou Cloudflare, et y répond depuis son cache. Les temps de réponse allaient dans le même sens : environ 6 ms pour une « requête à Google », pour 3 ms de ping vers la box.
 
 <!-- TODO : préciser le modèle de la box, et si l'interception est désactivable. -->
 

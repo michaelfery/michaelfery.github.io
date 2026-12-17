@@ -13,7 +13,7 @@ Tout est parti d'un rituel du soir. Mon fils adorait que je lui raconte **la mê
 
 [Luciole](/luciole/) est née de là : une application d'histoires du soir qu'un parent lit à voix haute, où l'enfant choisit le héros, le compagnon et le décor, puis décide de la suite à chaque question. Une histoire Luciole, c'est notre rituel, mis en forme.
 
-Il y a aussi là-dedans un souvenir de lecteur. Enfant, je dévorais les « Livres dont vous êtes le héros », ces livres où l'on choisit sa page, et que l'on recommence pour voir l'autre fin. Luciole en garde le plaisir de décider, à hauteur d'enfant et à deux : c'est lui qui choisit, c'est moi qui lis.
+Il y a aussi là-dedans un souvenir de lecteur. Enfant, je dévorais les « Livres dont vous êtes le héros », ces livres où l'on choisit sa page, et que l'on recommence pour voir l'autre fin. Luciole en garde le plaisir de décider, à hauteur d'enfant et à deux : c'est lui qui choisit, c'est moi qui lis.
 
 Il restait à l'écrire. Et une histoire qui change de héros, de compagnon et de décor chaque soir ne s'écrit pas comme une histoire ordinaire. Cet article raconte ma méthode, dans l'ordre où je travaille : **une consigne, trois références, un brief, trois fiches, puis, enfin, le texte**.
 
@@ -93,22 +93,22 @@ La charte tient en quelques règles :
 
 - **le récit est au présent**, et une idée par phrase, le sujet devant le verbe ;
 - **les mots de tous les jours**, sans tournure écrite ;
-- **une image au plus par écran**, et une image d'enfant : « le noir devient bleu », pas « la brume s'étendait comme un lit bien fait » ;
-- **le concret avant l'émotion** : on ne dit pas « elle a peur », on dit ce qu'elle voit et ce que font ses mains ;
+- **une image au plus par écran**, et une image d'enfant : « le noir devient bleu », pas « la brume s'étendait comme un lit bien fait » ;
+- **le concret avant l'émotion** : on ne dit pas « elle a peur », on dit ce qu'elle voit et ce que font ses mains ;
 - **le narrateur ne commente pas.**
 
-Elle se termine par une liste de **tics interdits** : « Facile ! », « Hop », « Et voilà », « Trop bien », « Pas de souci »… Une interjection qui appartient à un personnage, comme le « Pff. » du blaireau ou le « Hou. » du hibou, n'est pas un tic : c'est sa voix, et la sienne seulement.
+Elle se termine par une liste de **tics interdits** : « Facile ! », « Hop », « Et voilà », « Trop bien », « Pas de souci »… Une interjection qui appartient à un personnage, comme le « Pff. » du blaireau ou le « Hou. » du hibou, n'est pas un tic : c'est sa voix, et la sienne seulement.
 
 ### 2. Les règles de lecture à voix haute
 
 Le texte est écrit pour être **dit**, par un parent souvent fatigué, à un enfant qui s'endort. D'où des règles très concrètes :
 
 - **25 mots au plus par phrase.** Un parent fatigué ne tient pas une subordonnée de trois lignes.
-- **Le parent sait qui parle avant d'ouvrir la bouche.** On écrit « Le crabe grogne : … », jamais « …, grogne le crabe. »
+- **Le parent sait qui parle avant d'ouvrir la bouche.** On écrit « Le crabe grogne : … », jamais « …, grogne le crabe. »
 - **Pas de chausse-trappe phonétique** : chaque nom inventé est validé en le lisant à voix haute.
 - **Un écran fait de 25 à 65 mots**, l'unité de souffle.
 - **Une histoire dure de 6 à 10 minutes**, à 130 mots par minute, le rythme d'une lecture expressive.
-- **Les indications de jeu ne sont jamais du récit** : « laisse un silence », « baisse la voix » s'affichent à part, pour le parent.
+- **Les indications de jeu ne sont jamais du récit** : « laisse un silence », « baisse la voix » s'affichent à part, pour le parent.
 
 Et les questions posées à l'enfant suivent leur propre règle : **jamais d'option manifestement mauvaise**. Deux réponses, trois au plus, toutes désirables, qui mènent ailleurs et pas au succès contre l'échec. Aucune réponse ne demande de savoir lire. Toutes les fins sont heureuses : c'est un rituel du coucher.
 
@@ -118,11 +118,11 @@ Chaque histoire déclare sa **fenêtre d'âge**, entre 5 et 8 ans, et tient son 
 
 ## Le brief : le contrat de l'histoire
 
-Chaque histoire commence par un brief. C'est un contrat : ce qui n'y est pas n'existe pas. Prenons « Qui fait hic ? », dans l'univers de la forêt.
+Chaque histoire commence par un brief. C'est un contrat : ce qui n'y est pas n'existe pas. Prenons « Qui fait hic ? », dans l'univers de la forêt.
 
 **L'accroche** : *Quelque part dans la forêt, quelqu'un a le hoquet, et à chaque hoquet, une flamme.*
 
-**L'histoire en dix lignes.** Ce soir, une odeur de fumée entre dans la chambre et la forêt s'est tue. Très loin, un « hic », et une lueur rouge au-dessus des arbres, jamais au même endroit. Le compagnon arrive : quelque chose se cache et fait du feu par petits coups. Il faut le trouver avant le buisson de trop. On le trouve : une ombre plus grande que la maison, un souffle de forge… puis un « hic », et l'ombre se retourne. C'est un jeune dragon, gros comme un poney, qui se cache parce qu'il a honte de son hoquet.
+**L'histoire en dix lignes.** Ce soir, une odeur de fumée entre dans la chambre et la forêt s'est tue. Très loin, un « hic », et une lueur rouge au-dessus des arbres, jamais au même endroit. Le compagnon arrive : quelque chose se cache et fait du feu par petits coups. Il faut le trouver avant le buisson de trop. On le trouve : une ombre plus grande que la maison, un souffle de forge… puis un « hic », et l'ombre se retourne. C'est un jeune dragon, gros comme un poney, qui se cache parce qu'il a honte de son hoquet.
 
 **Les quatre questions**, et ce que chacune change :
 
@@ -135,9 +135,9 @@ Chaque histoire commence par un brief. C'est un contrat : ce qui n'y est pas n'e
 
 **Les trois fins** : le rire (la peur s'en va quand on rit ensemble), l'eau (prendre soin d'un plus gros que soi), le souffle (respirer lentement calme tout le monde, même un dragon). Dans les trois, la forêt reprend ses bruits un par un : un grillon, puis deux, puis une grenouille.
 
-**La peur.** Le brief dit où elle culmine (l'ombre, le souffle, la flamme sur la cime des arbres) et comment elle se résout : en trois phrases, un « hic », le dragon se retourne, il a honte, il dit pardon. Il ne crache jamais vers quelqu'un, et personne n'est blessé. Certains mots sont interdits dans toute l'histoire : *méchant*, *monstre*, et *brûler*, sauf dans la bouche du dragon, qui en a peur.
+**La peur.** Le brief dit où elle culmine (l'ombre, le souffle, la flamme sur la cime des arbres) et comment elle se résout : en trois phrases, un « hic », le dragon se retourne, il a honte, il dit pardon. Il ne crache jamais vers quelqu'un, et personne n'est blessé. Certains mots sont interdits dans toute l'histoire : *méchant*, *monstre*, et *brûler*, sauf dans la bouche du dragon, qui en a peur.
 
-**Les décisions de goût.** Par exemple : *seul le dragon hoquette*. Personne ne fait « hic » pour l'appeler ou l'imiter, parce qu'on ne répond pas à un hoquet par un hoquet.
+**Les décisions de goût.** Par exemple : *seul le dragon hoquette*. Personne ne fait « hic » pour l'appeler ou l'imiter, parce qu'on ne répond pas à un hoquet par un hoquet.
 
 Enfin, une **table des propriétaires** dit, scène par scène, à qui appartient le texte : à la trame commune, au héros, au compagnon ou au décor, et avec quoi il varie. Le chemin vers la cachette appartient au décor et varie selon qu'on cherche avec les oreilles ou avec le nez : l'écho de la carrière renvoie le hic de partout, la brume du marais le fait venir de nulle part, les ailes du moulin grincent à chaque hoquet.
 
@@ -149,11 +149,11 @@ Voici le début de celle du hérisson :
 
 > Le hérisson est tout petit, a peur de tout, et vient quand même : c'est le plus courageux des quatre, et il ne le sait pas.
 
-Sa voix : il parle bas et vite, il s'essouffle, il dit « Oh là là » quand ça fait peur, c'est-à-dire souvent. Il compte ses pas, les cailloux, les secondes avant d'oser. Il appelle l'enfant « capitaine », parce que lui, minuscule, laisse l'enfant mener. Mots interdits : *facile*, *tant pis*, *on verra bien*. Ce qu'il ne fait jamais : renoncer. Il tremble, et il continue. Et une ligne sur ses liens : il admire le renard, qui le taquine et le protège sans le dire.
+Sa voix : il parle bas et vite, il s'essouffle, il dit « Oh là là » quand ça fait peur, c'est-à-dire souvent. Il compte ses pas, les cailloux, les secondes avant d'oser. Il appelle l'enfant « capitaine », parce que lui, minuscule, laisse l'enfant mener. Mots interdits : *facile*, *tant pis*, *on verra bien*. Ce qu'il ne fait jamais : renoncer. Il tremble, et il continue. Et une ligne sur ses liens : il admire le renard, qui le taquine et le protège sans le dire.
 
 Chaque fiche contient aussi un court passage **à lire à voix haute pour attraper le ton** :
 
-> Sur le rebord de la fenêtre, il y a une boule de piquants. La boule se déroule, une patte, un museau, deux yeux noirs. Le hérisson dit, tout bas : « Oh là là. Pardon. C'est moi. La forêt pleure, et je n'ai pas osé y aller tout seul. »
+> Sur le rebord de la fenêtre, il y a une boule de piquants. La boule se déroule, une patte, un museau, deux yeux noirs. Le hérisson dit, tout bas : « Oh là là. Pardon. C'est moi. La forêt pleure, et je n'ai pas osé y aller tout seul. »
 
 La fiche du héros dit sa manière (le courageux va devant et parle peu, le curieux nomme les choses précisément, le malicieux rit de ce qui lui fait peur, le doux remarque qui a peur avant le danger). Celle du lieu dit ce qu'on y voit, entend, touche et sent, ses obstacles et ses figurants.
 

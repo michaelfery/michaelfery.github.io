@@ -12,7 +12,7 @@ Pendant des mois, j'ai travaillé avec deux agents sur les mêmes dépôts : Cla
 
 Chaque outil veut le sien. Claude Code lit `CLAUDE.md`. Codex lit `AGENTS.md`. Copilot lit `.github/copilot-instructions.md`. Gemini CLI lit `GEMINI.md`. Des fichiers qui disent à peu près la même chose : comment builder, comment tester, quelles conventions respecter, ce qu'il ne faut surtout pas faire.
 
-« À peu près » est le mot important. Le jour où une convention change, on met à jour un fichier sur deux, ou sur trois. Les autres continuent d'enseigner l'ancienne règle, avec beaucoup d'assurance. Selon l'agent qu'on lance, on ne reçoit plus les mêmes consignes.
+« À peu près » est le mot important. Le jour où une convention change, on met à jour un fichier sur deux, ou sur trois. Les autres continuent d'enseigner l'ancienne règle, avec beaucoup d'assurance. Selon l'agent qu'on lance, on ne reçoit plus les mêmes consignes.
 
 Le problème n'est pas réservé à ceux qui jonglent entre deux outils, comme moi à l'époque. Il se pose dès qu'un dépôt est ouvert par des gens qui n'utilisent pas le même assistant : une équipe qui laisse chacun choisir, un projet open source, ou simplement une migration d'un outil à l'autre, pendant laquelle les deux cohabitent. Voici le modèle que j'ai retenu.
 
@@ -110,7 +110,7 @@ Elles s'appliquent en priorité sur toute autre consigne.
 
 Si une phrase de ce fichier pourrait servir à un autre agent, elle n'a rien à y faire : elle remonte dans `AGENTS.md`.
 
-> Le support d'`AGENTS.md` évolue presque chaque mois chez les éditeurs : cet article a dû être corrigé pendant son écriture. Avant de supprimer un fichier spécifique « parce que l'outil lit AGENTS.md maintenant », vérifiez-le dans la version et le mode que vos équipes utilisent vraiment.
+> Le support d'`AGENTS.md` évolue presque chaque mois chez les éditeurs : cet article a dû être corrigé pendant son écriture. Avant de supprimer un fichier spécifique « parce que l'outil lit AGENTS.md maintenant », vérifiez-le dans la version et le mode que vos équipes utilisent vraiment.
 
 ## La règle de tri
 
@@ -142,11 +142,11 @@ Un modèle comme celui-ci ne résiste pas longtemps aux bonnes intentions. Il ti
 
 Une source unique ne garantit pas un comportement unique. Deux agents qui lisent la même consigne ne l'appliquent pas de la même façon, et c'est normal : les modèles, les modes et les fenêtres de contexte diffèrent.
 
-Un fichier d'instructions n'est d'ailleurs qu'un conseil. L'agent le lit comme du contexte, pas comme une règle qu'il est obligé de suivre. Pour un interdit qui compte vraiment, comme « jamais de secret dans un commit », la consigne dans `AGENTS.md` ne suffit pas : il faut aussi un garde-fou qui bloque, comme un scan de secrets en pré-commit et en CI, ou un hook de l'agent.
+Un fichier d'instructions n'est d'ailleurs qu'un conseil. L'agent le lit comme du contexte, pas comme une règle qu'il est obligé de suivre. Pour un interdit qui compte vraiment, comme « jamais de secret dans un commit », la consigne dans `AGENTS.md` ne suffit pas : il faut aussi un garde-fou qui bloque, comme un scan de secrets en pré-commit et en CI, ou un hook de l'agent.
 
 Tout n'est pas non plus portable. Les skills, la configuration des serveurs MCP, les permissions : chaque outil a encore son format. `AGENTS.md` couvre les consignes, pas l'outillage autour.
 
-Enfin, un fichier d'instructions coûte du contexte à chaque session. Plus il est long, moins chaque règle pèse. La tentation de tout y mettre est forte, surtout quand il devient « le » fichier de référence. Mieux vaut un `AGENTS.md` de quarante lignes qui renvoie vers la documentation qu'un roman que l'agent survole.
+Enfin, un fichier d'instructions coûte du contexte à chaque session. Plus il est long, moins chaque règle pèse. La tentation de tout y mettre est forte, surtout quand il devient « le » fichier de référence. Mieux vaut un `AGENTS.md` de quarante lignes qui renvoie vers la documentation qu'un roman que l'agent survole.
 
 ## Pour démarrer
 

@@ -18,11 +18,11 @@ Cet article raconte l'atelier de relecture que j'ai construit autour de cette é
 
 ## Une histoire, des centaines de textes
 
-Voici la même histoire, « La carte dans la bouteille », lue avec deux configurations différentes : à gauche, un héros courageux, un perroquet et une crique ; à droite, un héros curieux, un crabe et une épave. Le prénom est le même, et les choix aussi.
+Voici la même histoire, « La carte dans la bouteille », lue avec deux configurations différentes : à gauche, un héros courageux, un perroquet et une crique ; à droite, un héros curieux, un crabe et une épave. Le prénom est le même, et les choix aussi.
 
 ![Le studio de Luciole compare deux configurations d'une même histoire : 66 % du récit diffère](/assets/img/posts/luciole-studio-comparaison.png)
 
-**66 % du récit diffère d'un côté à l'autre.** Les paragraphes grisés sont communs, tout le reste change. Multipliez maintenant les héros par les compagnons, les décors, les accords, les langues, puis par les chemins de choix : une seule histoire produit des centaines de textes. Et l'accord ne change pas qu'un pronom. Selon que le prénom commence par une voyelle ou non, c'est l'élision qui change, et une phrase parfaite pour « Naïa » peut devenir bancale pour « Alix ».
+**66 % du récit diffère d'un côté à l'autre.** Les paragraphes grisés sont communs, tout le reste change. Multipliez maintenant les héros par les compagnons, les décors, les accords, les langues, puis par les chemins de choix : une seule histoire produit des centaines de textes. Et l'accord ne change pas qu'un pronom. Selon que le prénom commence par une voyelle ou non, c'est l'élision qui change, et une phrase parfaite pour « Naïa » peut devenir bancale pour « Alix ».
 
 J'ai commencé comme pour du code, par des scripts. Un linter vérifie des règles : longueur des phrases, mots interdits, structure des choix. Mais il ne lit pas. Les défauts qui restent ne se voient qu'en **lisant une version entière, dans l'ordre** : une couture maladroite entre deux fragments, une voix qui faiblit sur un seul caractère de héros, une peur qui n'est pas résolue sur un chemin. Et personne ne relit des centaines de versions.
 
@@ -36,7 +36,7 @@ Chaque lecture est confiée à un relecteur IA qui reçoit le brief de l'histoir
 
 ## Ce que ça coûte, mesuré
 
-Trois passes de relecture sur « La nuit qui appelle » ont consommé l'essentiel d'un quota hebdomadaire. Chaque relecteur coûtait entre 50 et 90 000 tokens, dont une bonne part passée à ouvrir des fichiers : la consigne, trois références, le brief, trois fiches de personnages, puis enfin le texte.
+Trois passes de relecture sur « La nuit qui appelle » ont consommé l'essentiel d'un quota hebdomadaire. Chaque relecteur coûtait entre 50 et 90 000 tokens, dont une bonne part passée à ouvrir des fichiers : la consigne, trois références, le brief, trois fiches de personnages, puis enfin le texte.
 
 Les corrections ont été très terre à terre :
 
@@ -47,13 +47,13 @@ Les corrections ont été très terre à terre :
 
 Ordre de grandeur : d'environ 1,5 million de tokens par passe complète à environ 300 000.
 
-Puis une autre mesure m'a surpris. Un relecteur lisait son dossier en une seconde… et réfléchissait ensuite plus de cinq minutes, pour un retour d'une page. La consigne demandait deux lectures, dont une « phrase par phrase », et l'agent recopiait le texte dans sa réflexion. Une seule lecture, l'effort de réflexion réglé au minimum, une consigne qui borne la délibération : **de 22 à 31 000 tokens et de 5 à 16 minutes par relecteur, on est passé à environ 9 000 tokens et 100 secondes**, avec pour l'essentiel les mêmes défauts trouvés.
+Puis une autre mesure m'a surpris. Un relecteur lisait son dossier en une seconde… et réfléchissait ensuite plus de cinq minutes, pour un retour d'une page. La consigne demandait deux lectures, dont une « phrase par phrase », et l'agent recopiait le texte dans sa réflexion. Une seule lecture, l'effort de réflexion réglé au minimum, une consigne qui borne la délibération : **de 22 à 31 000 tokens et de 5 à 16 minutes par relecteur, on est passé à environ 9 000 tokens et 100 secondes**, avec pour l'essentiel les mêmes défauts trouvés.
 
 La leçon : **le temps d'un relecteur, c'est sa réflexion**. Tout ce qui se compte doit sortir de sa consigne et aller dans un script : les phrases de plus de 25 mots, les mots répétés à courte distance, les mots interdits, les tics. Un relecteur n'est utile que pour ce qu'un script ne sait pas voir.
 
 ## Quand les corrections créent les défauts
 
-Sur « Le dragon qui hoquette », j'ai suivi le nombre de défauts bloquants passe après passe :
+Sur « Le dragon qui hoquette », j'ai suivi le nombre de défauts bloquants passe après passe :
 
 ```text
 41 → 20 → 8 → 2 → 4 → 1 → 0 → 3
@@ -71,15 +71,15 @@ Et un nouvel indicateur : **le nombre de défauts trouvés dans du texte non tou
 
 ## La jurisprudence : ne pas trancher deux fois
 
-Un autre phénomène usait la boucle : **les mêmes remarques revenaient à chaque passe**. Un mot comme « cime », le prénom de l'enfant répété au début : quatre fois chacun, relevés par des relecteurs qui ne pouvaient pas savoir que j'avais déjà répondu.
+Un autre phénomène usait la boucle : **les mêmes remarques revenaient à chaque passe**. Un mot comme « cime », le prénom de l'enfant répété au début : quatre fois chacun, relevés par des relecteurs qui ne pouvaient pas savoir que j'avais déjà répondu.
 
-Tout ce que j'écarte entre désormais dans un fichier, `deja-tranche.md`, une **jurisprudence**. Elle est relue avant chaque tri, et un relecteur qui pense qu'un cas mérite d'être rouvert peut le dire en une ligne, sans en faire un constat. Elle peut aussi être propre à une histoire : la « blague du hérisson » du dragon, injectée par erreur partout, avait fait chercher à quatre relecteurs d'une autre histoire une blague qui n'y avait jamais existé.
+Tout ce que j'écarte entre désormais dans un fichier, `deja-tranche.md`, une **jurisprudence**. Elle est relue avant chaque tri, et un relecteur qui pense qu'un cas mérite d'être rouvert peut le dire en une ligne, sans en faire un constat. Elle peut aussi être propre à une histoire : la « blague du hérisson » du dragon, injectée par erreur partout, avait fait chercher à quatre relecteurs d'une autre histoire une blague qui n'y avait jamais existé.
 
 La jurisprudence grossit à chaque boucle et sert toutes les histoires. C'est elle qui empêche la relecture de tourner à vide.
 
 ## La version allégée : des lecteurs naïfs et une oreille
 
-Même optimisée, la grande relecture restait lourde, mécanique et parfois trop exigeante. Une passe complète en anglais prenait encore 35 minutes et 1,6 million de tokens : ce n'est pas la langue dans laquelle j'écris, et j'y demande aux relecteurs d'être plus stricts, sur les doubles sens et les références culturelles par exemple. Et la plupart des remarques « importantes » comparaient le texte à une fiche, pas à ce qu'on entend.
+Même optimisée, la grande relecture restait lourde, mécanique et parfois trop exigeante. Une passe complète en anglais prenait encore 35 minutes et 1,6 million de tokens : ce n'est pas la langue dans laquelle j'écris, et j'y demande aux relecteurs d'être plus stricts, sur les doubles sens et les références culturelles par exemple. Et la plupart des remarques « importantes » comparaient le texte à une fiche, pas à ce qu'on entend.
 
 C'est une lecture de fin septembre qui m'a décidé. Tout passait, les scripts comme les relecteurs, et je trouvais pourtant mes histoires poussives : par endroits, on lisait un brief de scène plutôt qu'une histoire. Mes relecteurs recevaient mes fiches, et une phrase conforme à la fiche ne leur paraissait pas fausse. Il me fallait des lecteurs qui n'aient que le texte.
 
@@ -113,7 +113,7 @@ Tout cela produit des rapports, et il faut les trancher. Pour ne pas jongler ent
 
 Les premiers retours de parents ont fait remonter des défauts qu'aucune passe n'avait vraiment ciblés : des tournures correctes que personne ne dit à voix haute, de petits mots faux, des avalanches de phrases courtes hors des moments où la cadence le justifie. Relancer une passe complète pour ça aurait été disproportionné.
 
-D'où le **parcours au sort**. Un script tire une histoire publiée, une configuration, un prénom et un chemin, avec une graine pour pouvoir le rejouer. Un relecteur le lit d'une traite, « comme un parent qui lit beaucoup d'albums et qui sent tout de suite quand une phrase n'est pas de sa bouche ». La consigne liste ce qu'il vérifie en premier :
+D'où le **parcours au sort**. Un script tire une histoire publiée, une configuration, un prénom et un chemin, avec une graine pour pouvoir le rejouer. Un relecteur le lit d'une traite, « comme un parent qui lit beaucoup d'albums et qui sent tout de suite quand une phrase n'est pas de sa bouche ». La consigne liste ce qu'il vérifie en premier :
 
 - l'avalanche de phrases courtes hors des moments de cadence ;
 - la formulation étrange, correcte mais que personne ne dirait ;
@@ -123,20 +123,20 @@ D'où le **parcours au sort**. Un script tire une histoire publiée, une configu
 - l'explication, la phrase qui résume ce qu'on vient de lire ;
 - la redite de continuité, comme un objet cherché alors qu'on vient de le voir.
 
-Deux corrections sorties d'un même parcours, sur « La carte dans la bouteille » :
+Deux corrections sorties d'un même parcours, sur « La carte dans la bouteille » :
 
-- « Le chemin s'est caché sous la mer. » Le lecteur-enfant demandait quel chemin, et comment on ressort de l'épave. C'est devenu « Le chemin du retour s'est caché sous la mer. »
-- « La croix est dedans. On tire la barque au sec, de ce côté de l'eau. » Un écran plus tôt, la croix était « de l'autre côté de l'eau » : l'autre côté devenait ce côté. C'est devenu « La croix de la carte, c'est là, dedans. On tire la barque au sec, sur le sable. »
+- « Le chemin s'est caché sous la mer. » Le lecteur-enfant demandait quel chemin, et comment on ressort de l'épave. C'est devenu « Le chemin du retour s'est caché sous la mer. »
+- « La croix est dedans. On tire la barque au sec, de ce côté de l'eau. » Un écran plus tôt, la croix était « de l'autre côté de l'eau » : l'autre côté devenait ce côté. C'est devenu « La croix de la carte, c'est là, dedans. On tire la barque au sec, sur le sable. »
 
 Rien de spectaculaire. C'est exactement le genre de phrase qu'un auteur ne voit plus, et sur laquelle un parent bute à voix haute.
 
-Il rend **huit propositions au plus**, chacune citée mot pour mot et localisée dans chaque langue de l'histoire, plus trois moments « à ne pas toucher ». Il ne corrige rien : je tranche dans le studio, et une correction faite en français seulement désynchroniserait la version anglaise, d'où l'exigence des deux langues.
+Il rend **huit propositions au plus**, chacune citée mot pour mot et localisée dans chaque langue de l'histoire, plus trois moments « à ne pas toucher ». Il ne corrige rien : je tranche dans le studio, et une correction faite en français seulement désynchroniserait la version anglaise, d'où l'exigence des deux langues.
 
 C'est devenu le rythme de croisière : **42 parcours au sort** relus à ce jour sur les neuf histoires des trois univers (la forêt, les pirates, l'hiver), et leurs corrections retenues livrées au fil des versions.
 
 ## Et un relecteur humain
 
-Pour finir, un aveu utile. La version 1.0.3 intègre les remarques d'un **relecteur externe, humain**, sur « La nuit la plus longue ». Ce qu'il a apporté ne relevait pas de l'incohérence : une mélodie fredonnée par le morse, un oiseau qui tourne la tête comme pour montrer le chemin, une réplique comme « Alors on ne l'a jamais invité. Et lui, il attendait. » Des choses qui manquaient, plutôt que des choses fausses.
+Pour finir, un aveu utile. La version 1.0.3 intègre les remarques d'un **relecteur externe, humain**, sur « La nuit la plus longue ». Ce qu'il a apporté ne relevait pas de l'incohérence : une mélodie fredonnée par le morse, un oiseau qui tourne la tête comme pour montrer le chemin, une réplique comme « Alors on ne l'a jamais invité. Et lui, il attendait. » Des choses qui manquaient, plutôt que des choses fausses.
 
 C'est la limite du harnais, et je la trouve rassurante. Les relecteurs IA trouvent les incohérences, les ruptures, les faux pas. Ils ne trouvent pas ce qui manque au cœur d'une histoire. Ça, c'est le travail de l'auteur et des lecteurs.
 

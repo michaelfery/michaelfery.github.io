@@ -30,7 +30,7 @@ Aucun accès local à la box : tout passe par le cloud. La seule façon de savoi
 
 Avant d'ouvrir le terminal, j'avais fait ma part : capturer le trafic de l'application avec mon propre compte, sous forme de fichiers HAR, **une action par fichier** (connexion, ouverture d'une pièce, passage en mode éco, changement de consigne…). Le nom du fichier décrit l'action. C'est simple, mais c'est ce qui rend l'analyse possible : on compare deux captures qui ne diffèrent que par un geste.
 
-Ensuite, je n'ai pas demandé « fais-moi une intégration Home Assistant ». J'ai écrit un prompt découpé en trois phases, avec des règles explicites. En voici l'essentiel :
+Ensuite, je n'ai pas demandé « fais-moi une intégration Home Assistant ». J'ai écrit un prompt découpé en trois phases, avec des règles explicites. En voici l'essentiel :
 
 ```markdown
 # Phase 1 : analyse (aucun code d'intégration)
@@ -59,7 +59,7 @@ Implémente par étapes en commitant à chaque étape.
 Trois idées comptent dans ce prompt :
 
 - **Analyse, plan, code, dans cet ordre.** Claude a passé la première phase sans écrire une ligne d'intégration, et la deuxième à attendre mon feu vert.
-- **« Ne devine pas. »** Sur une API non documentée, la pire chose qu'un assistant puisse faire, c'est inventer un endpoint plausible. Chaque affirmation de `docs/API.md` cite la capture dont elle vient, et ce qui n'a pas été observé est marqué comme tel.
+- **« Ne devine pas. »** Sur une API non documentée, la pire chose qu'un assistant puisse faire, c'est inventer un endpoint plausible. Chaque affirmation de `docs/API.md` cite la capture dont elle vient, et ce qui n'a pas été observé est marqué comme tel.
 - **Les secrets d'abord.** Les captures contiennent mon mot de passe et un token valide. Elles ne quittent jamais ma machine.
 
 ## Phase 1 : comprendre l'API
@@ -69,7 +69,7 @@ Le premier livrable a été un script d'extraction. Il ne garde que les appels a
 À partir de là, le tableau s'est dessiné assez vite :
 
 - **Authentification** : un `POST signin` avec e-mail et mot de passe renvoie un token opaque de 24 caractères. Pas de JWT, pas de durée de vie connue, **pas de refresh token**.
-- **Lecture** : un document « maison » contient les pièces, et pour chacune ses réglages de chauffage (`currentMode`, consigne manuelle, températures éco et confort) et sa programmation hebdomadaire.
+- **Lecture** : un document « maison » contient les pièces, et pour chacune ses réglages de chauffage (`currentMode`, consigne manuelle, températures éco et confort) et sa programmation hebdomadaire.
 - **Modes** : `currentMode` vaut 1 pour Arrêt, 2 pour Hors-gel, 3 pour Manuel, 4 pour Programmation. Détail amusant : les boutons lune et soleil de l'app ne changent pas le mode. Ils copient la température éco ou confort dans la consigne manuelle, et la pièce reste en Manuel.
 - **Pas de temps réel** : l'app ne garde aucune connexion ouverte et ne fait aucun polling. Elle lit tout à l'ouverture d'un écran, et c'est tout.
 
@@ -107,7 +107,7 @@ Le plan proposé par Claude séparait deux couches :
 - **`homesmartlink`** : un client Python asynchrone, typé, **sans dépendance à Home Assistant**, publié sur PyPI ;
 - **`custom_components/home_smartlink`** : l'intégration elle-même, qui utilise ce client.
 
-Il listait aussi les décisions qui me revenaient, et je trouve que c'est le bon réflexe. Un épisode le montre bien : j'ai répondu « Validé avec ajustements » sans préciser lesquels. Claude ne s'est pas lancé. Il m'a demandé quels ajustements je voulais, avec des exemples. Une demande ambiguë, une question : exactement la règle du prompt.
+Il listait aussi les décisions qui me revenaient, et je trouve que c'est le bon réflexe. Un épisode le montre bien : j'ai répondu « Validé avec ajustements » sans préciser lesquels. Claude ne s'est pas lancé. Il m'a demandé quels ajustements je voulais, avec des exemples. Une demande ambiguë, une question : exactement la règle du prompt.
 
 ## Phase 3 : le développement
 
@@ -131,7 +131,7 @@ Les tests automatisés ne suffisent pas : à un moment, il faut envoyer une vrai
 
 La publication sur PyPI passe par **Trusted Publishing** : aucun token n'est stocké dans le dépôt. Un tag `vX.Y.Z` déclenche un workflow qui vérifie que les versions du tag, du package et du manifest concordent, puis publie.
 
-Ma part a été de créer le dépôt GitHub, de déclarer le « pending publisher » sur PyPI et de choisir la licence (MIT). Une fois prévenu, Claude a poussé le tag, vérifié l'installation du package depuis PyPI dans un environnement vierge, puis créé la release GitHub dont HACS a besoin.
+Ma part a été de créer le dépôt GitHub, de déclarer le « pending publisher » sur PyPI et de choisir la licence (MIT). Une fois prévenu, Claude a poussé le tag, vérifié l'installation du package depuis PyPI dans un environnement vierge, puis créé la release GitHub dont HACS a besoin.
 
 Côté Home Assistant : HACS → dépôt personnalisé → installation → redémarrage → ajout de l'intégration avec l'e-mail et le mot de passe de l'app. Les trois thermostats sont apparus, chacun rangé dans sa pièce.
 
@@ -179,7 +179,7 @@ Petit moment d'humilité : je n'ai d'abord pas trouvé le bouton **Configurer**.
 
 ### Un bug attrapé par la CI
 
-Avant la 0.4.0, la CI a refusé une modification. Pour désactiver le mode vacances, l'app envoie une date « vide » au format `01/01/0001`. Le code utilisait `strftime('%Y')`, qui ne complète pas l'année 1 avec des zéros sous Linux (glibc). Sur mon Mac, tout passait. Sur un serveur Home Assistant, l'intégration aurait envoyé `01/01/1`. La CI tourne sous Linux, et c'est elle qui l'a vu. Correction : formater la date sans `strftime`.
+Avant la 0.4.0, la CI a refusé une modification. Pour désactiver le mode vacances, l'app envoie une date « vide » au format `01/01/0001`. Le code utilisait `strftime('%Y')`, qui ne complète pas l'année 1 avec des zéros sous Linux (glibc). Sur mon Mac, tout passait. Sur un serveur Home Assistant, l'intégration aurait envoyé `01/01/1`. La CI tourne sous Linux, et c'est elle qui l'a vu. Correction : formater la date sans `strftime`.
 
 ## Ce que Claude a bien fait… et moins bien
 
@@ -206,4 +206,4 @@ Quelques limites demeurent : tout passe par le cloud du fabricant, les températ
 
 Un dernier conseil si vous tentez l'expérience sur vos propres appareils : **vos captures contiennent votre mot de passe en clair**. Gardez-les hors de git, supprimez-les à la fin, et changez votre mot de passe par précaution.
 
-Si vous avez des thermostats Home-SmartLink, le code est sur [GitHub](https://github.com/michaelfery/home-smartlink-ha) et les retours sont les bienvenus. Et si vous hésitez à travailler avec une IA sur ce genre de projet, mon conseil tient en une phrase : **donnez-lui un cadre, des règles, et le droit de vous dire « je ne sais pas »**.
+Si vous avez des thermostats Home-SmartLink, le code est sur [GitHub](https://github.com/michaelfery/home-smartlink-ha) et les retours sont les bienvenus. Et si vous hésitez à travailler avec une IA sur ce genre de projet, mon conseil tient en une phrase : **donnez-lui un cadre, des règles, et le droit de vous dire « je ne sais pas »**.

@@ -37,7 +37,7 @@ Pour en savoir un peu plus sur Azure IOT Hub je vous invite à aller sur [la doc
 
 # API REST et SDK
 
-L’objectif premier d’un BackEnd IOT est de pouvoir ingérer des messages mais également de les restituer, et de manière ordonnée si nécessaire. Le rôle du service dont nous avons besoin est donc de se connecter en lecture à la passerelle Azure IOT Hub pour en « digérer » les messages.  
+L’objectif premier d’un BackEnd IOT est de pouvoir ingérer des messages mais également de les restituer, et de manière ordonnée si nécessaire. Le rôle du service dont nous avons besoin est donc de se connecter en lecture à la passerelle Azure IOT Hub pour en « digérer » les messages.  
 Pour restituer les messages entrants dans le Hub, plusieurs solutions s’offrent à nous et notamment les API REST proposées par le service.
 
 Comme la plupart des services Azure, chacune des API REST se voit enrichie de SDK opensource pour de nombreux langages tels que .NET, Java, Node.js, Pyhton ou C.
@@ -49,9 +49,9 @@ Pour découvrir ces SDK, consultez: [la documentation officielle](https://docs.m
 Dans le cadre d’un projet backend scalable nous n’utiliserons pas les points de terminaison REST classiques en direct ou via un SDK pour digérer les messages dans un souci d'optimisation des performances.
 
 Event Hub est un autre service Azure qui propose des fonctionnalités très intéressantes de gestion d'évènements efficace des messages vers un tableau de bord ou un service de notification cliente par exemple.  
-Pour récupérer nos messages nous allons donc utiliser la fonctionnalité de points de terminaison « Event-Hub-endpoint » proposée par Azure IOT Hub. ![Azure IOT Hub Provisioning](/assets/img/posts/02_Azure_IOT_Hub_Endpoints.png "IOT Hub Provisioning")
+Pour récupérer nos messages nous allons donc utiliser la fonctionnalité de points de terminaison « Event-Hub-endpoint » proposée par Azure IOT Hub. ![Azure IOT Hub Provisioning](/assets/img/posts/02_Azure_IOT_Hub_Endpoints.png "IOT Hub Provisioning")
 
-Dans la plupart des cas nous n’utiliserons que le **endpoint ou « point de terminaison » par défaut (messages/events)** mais il faut savoir que le Hub IOT permet de rediriger automatiquement les messages vers des endpoints à définir, en fonction de critères de contenu du message.  
+Dans la plupart des cas nous n’utiliserons que le **endpoint ou « point de terminaison » par défaut (messages/events)** mais il faut savoir que le Hub IOT permet de rediriger automatiquement les messages vers des endpoints à définir, en fonction de critères de contenu du message.  
 
 # Partitionnement
 

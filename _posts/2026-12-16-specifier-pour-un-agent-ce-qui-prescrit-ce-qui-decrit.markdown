@@ -7,7 +7,7 @@ date:   2026-12-16 00:00:00.000 +01:00
 tags: [IA, Claude, Méthode, Android, Tests]
 ---
 
-Le spec-driven development ou développement piloté par les specs revient en force avec les agents de code : on écrit la spec, on la donne à l'agent, il code. Sur le papier, c'est simple. En pratique, « spec » recouvre des documents qui n'ont presque rien en commun.
+Le spec-driven development ou développement piloté par les specs revient en force avec les agents de code : on écrit la spec, on la donne à l'agent, il code. Sur le papier, c'est simple. En pratique, « spec » recouvre des documents qui n'ont presque rien en commun.
 
 En neuf mois, j'ai travaillé sur cinq projets perso avec Claude Code : trois apps Android publiées, [Bookfolio](/bookfolio/), [Almanac](/almanac/) et [Luciole](/luciole/), une app Android TV que je n'utilise que chez moi, et un prototype de balades à défis. Je n'avais aucun plan d'ensemble sur la façon de les spécifier. Après coup, j'en compte quatre, très différentes. Chacune a bien marché sur un projet et dérivé sur un autre.
 
@@ -21,7 +21,7 @@ Birgitta Böckeler a proposé en octobre 2025, sur le site de Martin Fowler, une
 - **spec-anchored** : la spec est gardée après la tâche, et modifiée quand la fonctionnalité évolue ;
 - **spec-as-source** : seule la spec est modifiée par l'humain, qui ne touche plus jamais au code.
 
-Elle note que toutes les approches qu'elle a trouvées sont *spec-first*, et que la façon d'entretenir la spec dans le temps reste « *often left vague or totally open* ».
+Elle note que toutes les approches qu'elle a trouvées sont *spec-first*, et que la façon d'entretenir la spec dans le temps reste « *often left vague or totally open* ».
 
 C'est précisément là que mes projets divergent. Pour les ranger, j'ai eu besoin de deux questions :
 
@@ -42,7 +42,7 @@ L'agent lit un dossier de cadrage (brief produit, contraintes, périmètre du pr
 
 > Tu ne substitues jamais ton hypothèse à une décision produit non prise.
 
-Chaque réponse devient une décision courte (contexte, décision, conséquence) dans `docs/DECISIONS.md`. Une décision n'est jamais réécrite : une décision revue en crée une nouvelle, qui remplace l'ancienne. Le fichier en compte aujourd'hui 97. J'ai décrit le même principe, sous une autre forme, dans l'article [« Tranché, Hypothèse, Ouvert »](/2026/12/journal-de-decisions-tranche-hypothese-ouvert).
+Chaque réponse devient une décision courte (contexte, décision, conséquence) dans `docs/DECISIONS.md`. Une décision n'est jamais réécrite : une décision revue en crée une nouvelle, qui remplace l'ancienne. Le fichier en compte aujourd'hui 97. J'ai décrit le même principe, sous une autre forme, dans l'article [« Tranché, Hypothèse, Ouvert »](/2026/12/journal-de-decisions-tranche-hypothese-ouvert).
 
 L'élément le plus intéressant est ailleurs : le tableau des contraintes non négociables a une colonne de plus que d'habitude.
 
@@ -58,11 +58,11 @@ Trois de ces contraintes sont devenues des vérifications qui font échouer le b
 
 ## L'app TV : les essais d'abord, et le cahier des charges quand même dépassé
 
-Le deuxième projet est un compagnon de visionnage pour Android TV : il répond à « je lance quoi ce soir ? », ouvre l'épisode dans le bon service et le marque comme vu.
+Le deuxième projet est un compagnon de visionnage pour Android TV : il répond à « je lance quoi ce soir ? », ouvre l'épisode dans le bon service et le marque comme vu.
 
 L'idée de départ était un suivi entièrement automatique : l'app devinerait ce qui passe à l'écran. Elle n'a pas survécu aux premiers essais : on ne peut pas compter sur les services pour dire au système quel épisode ils lisent, et rien d'autre n'est lisible sans root. Ça ne se devine pas : ça se mesure, selon le modèle de télé, selon les services.
 
-Le produit a donc pivoté avant la première ligne de code de l'app : c'est elle qui lance l'épisode, elle sait donc ce qui est regardé. J'ai écrit le cahier des charges à ce moment-là, après les essais, avec le statut « brouillon à valider ».
+Le produit a donc pivoté avant la première ligne de code de l'app : c'est elle qui lance l'épisode, elle sait donc ce qui est regardé. J'ai écrit le cahier des charges à ce moment-là, après les essais, avec le statut « brouillon à valider ».
 
 Il a pourtant été dépassé à son tour, et la première fois le jour même : un nouvel essai a montré que trois services publient bien quelque chose de l'épisode lu. Ensuite, chaque essai changeait un détail : un service publie l'épisode lu, un autre un identifiant sans durée, un troisième rien du tout. Ces résultats sont allés dans un **journal de constats**, dans le fichier d'instructions de l'agent, chacun daté, avec la télé et le service concernés. Moins d'un mois plus tard, le cahier des charges a été réécrit en grande partie, avec un nouvel en-tête :
 
@@ -76,19 +76,19 @@ Le troisième projet, un prototype de balades à défis générés depuis la car
 
 - des **scripts d'essai** en Python ont validé l'idée (générer des défis à partir de vraies données cartographiques) avant toute ligne de code Android ;
 - un **plan en huit étapes**, chacune montrée sur le téléphone et validée avant la suivante, avec un commit par étape validée ;
-- un fichier de contexte où chaque décision et chaque mesure est datée, et où « non vu » et « non vérifié » sont écrits en toutes lettres.
+- un fichier de contexte où chaque décision et chaque mesure est datée, et où « non vu » et « non vérifié » sont écrits en toutes lettres.
 
-Pour un prototype dont la question est « est-ce que ça vaut le coup ? », c'était la bonne forme. Une spec aurait figé des réponses que seuls les essais pouvaient donner.
+Pour un prototype dont la question est « est-ce que ça vaut le coup ? », c'était la bonne forme. Une spec aurait figé des réponses que seuls les essais pouvaient donner.
 
 ## Bookfolio et Almanac : décrire ce qui existe
 
-Bookfolio, mon app de suivi de lecture, a pris le chemin inverse de Luciole. Le code a commencé deux jours avant les user stories. Les premières stories ont donc été écrites à partir du code existant, avec une section au nom révélateur : « Portée observée ». C'est une rétro-spec.
+Bookfolio, mon app de suivi de lecture, a pris le chemin inverse de Luciole. Le code a commencé deux jours avant les user stories. Les premières stories ont donc été écrites à partir du code existant, avec une section au nom révélateur : « Portée observée ». C'est une rétro-spec.
 
 Puis une règle est venue, écrite dans le dépôt quand le backlog est passé dans les issues GitHub :
 
 > Une issue pour ce qu'on voudrait faire, une user story pour ce que l'application fait.
 
-Les stories décrivent le comportement livré, en Gherkin. Un agent dédié, « Story Alignment », passe après la QA et met à jour les stories touchées ; une tâche ne peut pas être close si la documentation n'est pas alignée. Les stories ont vécu : celle de l'ajout par ISBN en est à sa dixième version.
+Les stories décrivent le comportement livré, en Gherkin. Un agent dédié, « Story Alignment », passe après la QA et met à jour les stories touchées ; une tâche ne peut pas être close si la documentation n'est pas alignée. Les stories ont vécu : celle de l'ajout par ISBN en est à sa dixième version.
 
 Almanac, mon app d'entretien du logement, a suivi le même mouvement sous une autre forme : un **inventaire des fonctionnalités**, une ligne par fonctionnalité avec le fichier à ouvrir et le test qui la protège. J'y consacre le prochain article.
 
@@ -123,7 +123,7 @@ Le relevé a fait apparaître trois choses d'un coup.
 
 **Des tests qui ne peuvent pas échouer.** Deux tests sans aucune assertion, restes d'une fonctionnalité supprimée. Un test qui compare les seuils d'une règle à leurs propres constantes : changer la valeur ne casse rien.
 
-Une spec qui décrit, même tenue à jour par un agent, dérive donc elle aussi. Et elle dérive en silence, précisément là où rien ne la vérifie. Chaque story porte maintenant une section « Tests », et la CI vérifie que chaque scénario y a sa ligne.
+Une spec qui décrit, même tenue à jour par un agent, dérive donc elle aussi. Et elle dérive en silence, précisément là où rien ne la vérifie. Chaque story porte maintenant une section « Tests », et la CI vérifie que chaque scénario y a sa ligne.
 
 ## Ce que j'en retiens
 
@@ -141,7 +141,7 @@ Quatre règles, valables quelle que soit la forme choisie :
 
 1. **Chaque document a un seul rôle.** Pourquoi (les décisions), ce qui reste à faire (les issues), ce qui existe (la description), ce qu'on a constaté (le journal). Un document qui mélange deux rôles finit par mentir sur l'un des deux.
 2. **Une contrainte n'est spécifiée que si un test échoue quand on ne la respecte pas.** Le reste est une intention.
-3. **Un document écrit avant le code dit quand il cesse d'être vrai.** Un statut, une date, un « remplacé par ». Sinon l'agent le lira comme actuel.
-4. **Une description dit quel test la protège**, et écrit « aucun » quand il n'y en a pas.
+3. **Un document écrit avant le code dit quand il cesse d'être vrai.** Un statut, une date, un « remplacé par ». Sinon l'agent le lira comme actuel.
+4. **Une description dit quel test la protège**, et écrit « aucun » quand il n'y en a pas.
 
 Cinq projets perso, un seul développeur, surtout des apps Android : c'est une hypothèse tirée de peu de cas, pas une loi. Mais la quatrième règle, je l'applique désormais partout. Elle coûte une colonne, et c'est la seule qui m'ait montré, en une passe, où mes specs avaient cessé de dire vrai.

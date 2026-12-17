@@ -36,20 +36,20 @@ Une ligne par fonctionnalité, rangée par écran ou par domaine. Quatre colonne
 
 | Fonctionnalité | Code | Test | Origine |
 |---|---|---|---|
-| « Commencer à regarder » : séries de la liste de suivi sans épisode vu, en S1E1 | `trakt/NextUpRules.kt` (`toStart`) | `NextUpRulesTest` | #41 |
-| Filtre « Par service » : une rangée par service, dans l'ordre de « Mes services » | `ui/HomeScreen.kt` | aucun | #55 |
+| « Commencer à regarder » : séries de la liste de suivi sans épisode vu, en S1E1 | `trakt/NextUpRules.kt` (`toStart`) | `NextUpRulesTest` | #41 |
+| Filtre « Par service » : une rangée par service, dans l'ordre de « Mes services » | `ui/HomeScreen.kt` | aucun | #55 |
 | Rafraîchissement du jeton à moins d'un jour de l'expiration, avant chaque appel et après un 401 | `trakt/TraktSession.kt` (`validToken`, `refresh`) | `TokenRulesTest` | #9 |
 
-Le mot important est **aucun**. Une fonctionnalité sans test n'est pas passée sous silence : elle porte « aucun » en toutes lettres, et elle est reprise dans un tableau « Sans test » en tête du fichier, avec la raison pour laquelle ça compte. C'est la liste à réduire. Pour un agent, c'est surtout un avertissement avant de toucher au code : ici, rien ne vous rattrapera.
+Le mot important est **aucun**. Une fonctionnalité sans test n'est pas passée sous silence : elle porte « aucun » en toutes lettres, et elle est reprise dans un tableau « Sans test » en tête du fichier, avec la raison pour laquelle ça compte. C'est la liste à réduire. Pour un agent, c'est surtout un avertissement avant de toucher au code : ici, rien ne vous rattrapera.
 
-Un détail que j'aime bien : quand une fonctionnalité n'a pas de test mais a été vérifiée à la main, la colonne Test le dit, avec la date et l'appareil (« aucun ; vu sur la Philips le 2026-12-06 »). Ce n'est pas un test. C'est mieux que le silence.
+Un détail que j'aime bien : quand une fonctionnalité n'a pas de test mais a été vérifiée à la main, la colonne Test le dit, avec la date et l'appareil (« aucun ; vu sur la Philips le 2026-12-06 »). Ce n'est pas un test. C'est mieux que le silence.
 
 ## L'écrire sans inventer
 
 Je fais écrire l'inventaire par l'agent, à partir des sources et des noms des tests. C'est rapide, et c'est risqué : un agent peut citer un chemin plausible mais faux, ou un test qui n'existe pas. Deux garde-fous :
 
 - **un script contrôle**, une fois l'inventaire écrit, que chaque fichier et chaque test cités existent ;
-- **l'en-tête dit ce qui n'a pas été vérifié**. Celui de l'app TV : « Le corps de chaque fonction n'a pas été relu ligne à ligne, l'app n'a pas été compilée ce jour-là pour cet inventaire et rien n'a été revu sur une TV. »
+- **l'en-tête dit ce qui n'a pas été vérifié**. Celui de l'app TV : « Le corps de chaque fonction n'a pas été relu ligne à ligne, l'app n'a pas été compilée ce jour-là pour cet inventaire et rien n'a été revu sur une TV. »
 
 Le second garde-fou compte autant que le premier. Un document qui ne dit pas ce qu'il n'a pas vérifié sera lu comme prouvé, par le prochain humain comme par le prochain agent.
 
@@ -57,9 +57,9 @@ Le second garde-fou compte autant que le premier. Un document qui ne dit pas ce 
 
 L'inventaire n'était pas pensé comme un audit. C'en a été un.
 
-**Dans Almanac**, le tableau « Sans test » contient une quinzaine de lignes, et certaines font froid dans le dos. Le vrai client de paiement n'est pas testé : tout ce qui est au-dessus tourne contre un faux. La migration de la base a été vérifiée une seule fois, à la main, sur une vraie base. La reprogrammation des rappels après un redémarrage aussi, et par rien depuis. Le test du PDF existe, mais il demande un appareil, et aucun workflow de CI n'en fournit. Et en comparant la feuille de route au code, l'inventaire a relevé deux écarts : le changement d'icône du lanceur, et un test cité sous un nom qu'il ne porte plus.
+**Dans Almanac**, le tableau « Sans test » contient une quinzaine de lignes, et certaines font froid dans le dos. Le vrai client de paiement n'est pas testé : tout ce qui est au-dessus tourne contre un faux. La migration de la base a été vérifiée une seule fois, à la main, sur une vraie base. La reprogrammation des rappels après un redémarrage aussi, et par rien depuis. Le test du PDF existe, mais il demande un appareil, et aucun workflow de CI n'en fournit. Et en comparant la feuille de route au code, l'inventaire a relevé deux écarts : le changement d'icône du lanceur, et un test cité sous un nom qu'il ne porte plus.
 
-**Dans l'app TV**, le constat était plus simple : 93 fonctionnalités, et pas un seul test. Le tableau « Sans test » est devenu la liste de travail. Trois semaines plus tard sont arrivés les premiers tests JVM : les règles de décision sont sorties des composants liés au système, et ce que j'avais constaté à la main sur les télés est rejoué comme cas de test. Ils couvrent aujourd'hui l'essentiel de la logique qui ne dépend pas d'un écran ; restent sans test la lecture d'un site web et les écrans.
+**Dans l'app TV**, le constat était plus simple : 93 fonctionnalités, et pas un seul test. Le tableau « Sans test » est devenu la liste de travail. Trois semaines plus tard sont arrivés les premiers tests JVM : les règles de décision sont sorties des composants liés au système, et ce que j'avais constaté à la main sur les télés est rejoué comme cas de test. Ils couvrent aujourd'hui l'essentiel de la logique qui ne dépend pas d'un écran ; restent sans test la lecture d'un site web et les écrans.
 
 ## La règle qui le garde vrai
 
@@ -87,7 +87,7 @@ La posture est celle des tests de caractérisation de Michael Feathers, dans *Wo
 
 [Bookfolio](/bookfolio/), mon app de suivi de lecture, n'avait pas d'inventaire mais des user stories qui décrivent le comportement livré, en Gherkin, tenues à jour par un agent. Elles disaient ce que fait l'app, sans dire ce qui le protège.
 
-Je leur ai ajouté la colonne qui leur manquait : pour chaque scénario, le test qui échouerait s'il cassait, ou « aucun ». Un script vérifie en CI qu'aucun scénario n'est oublié et que chaque test cité existe. Le résultat est dans [l'article précédent](/2026/12/specifier-pour-un-agent-ce-qui-prescrit-ce-qui-decrit) : sur 203 scénarios, 19 entièrement protégés, et des stories qui avaient dérivé surtout là où rien ne les vérifiait.
+Je leur ai ajouté la colonne qui leur manquait : pour chaque scénario, le test qui échouerait s'il cassait, ou « aucun ». Un script vérifie en CI qu'aucun scénario n'est oublié et que chaque test cité existe. Le résultat est dans [l'article précédent](/2026/12/specifier-pour-un-agent-ce-qui-prescrit-ce-qui-decrit) : sur 203 scénarios, 19 entièrement protégés, et des stories qui avaient dérivé surtout là où rien ne les vérifiait.
 
 C'est là que les deux formes se rejoignent. La story garde le détail du comportement, scénario par scénario. L'inventaire peut devenir son index : une ligne par fonctionnalité, qui renvoie à la story et au test.
 
@@ -98,7 +98,7 @@ C'est là que les deux formes se rejoignent. La story garde le détail du compor
 - **Exister n'est pas protéger.** Le script prouve qu'un test existe, pas qu'il échouerait. Sur Bookfolio, le même exercice a trouvé des tests sans aucune assertion.
 - **La ligne qui devient un roman.** Dans l'app TV, la plupart des lignes font une centaine de caractères, mais la plus longue en dépasse 1 500 : elle décrit tout un écran d'accueil, animations comprises. À ce stade, l'inventaire glisse vers le journal des modifications. Il lui faut une règle de taille.
 - **La taille du fichier.** Il grandit avec l'app, et chaque lecture coûte du contexte à l'agent.
-- **Hors des apps.** « Une fonctionnalité » et « un changement visible » vont de soi quand il y a des écrans. Pour une bibliothèque, l'équivalent serait l'API publique ; pour un service, ses points d'entrée. Je ne l'ai pas essayé.
+- **Hors des apps.** « Une fonctionnalité » et « un changement visible » vont de soi quand il y a des écrans. Pour une bibliothèque, l'équivalent serait l'API publique ; pour un service, ses points d'entrée. Je ne l'ai pas essayé.
 
 ## Pour démarrer
 
@@ -126,7 +126,7 @@ Non vérifié : <tests non lancés, rien vu sur l'appareil…>
 
 Et quatre règles pour le tenir :
 
-1. **Une ligne par fonctionnalité, avec son test**, ou « aucun » en toutes lettres.
+1. **Une ligne par fonctionnalité, avec son test**, ou « aucun » en toutes lettres.
 2. **Un script vérifie** que tout ce qui est cité existe, et il tourne en CI, pas seulement le premier jour.
 3. **Le même commit que tout changement visible**, et la règle écrite dans les instructions de l'agent, pour que ce soit lui qui l'applique.
 4. **L'en-tête dit ce qui n'a pas été vérifié.**
