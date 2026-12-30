@@ -9,7 +9,7 @@ translation_key: luciole-privacy
 
 # Política de privacidad de Luciole
 
-*Última actualización: 8 de noviembre de 2026.*
+*Última actualización: 30 de diciembre de 2026.*
 
 Luciole es una aplicación Android de cuentos para dormir que una persona adulta lee en voz alta a su peque. La publica su autor a título particular.
 
@@ -26,7 +26,7 @@ Luciole en sí no recoge, no envía y no comparte ningún dato personal.
 Para funcionar, Luciole guarda en el dispositivo, y solo ahí:
 
 - el nombre de tu peque y el pronombre elegido («ella» o «él»), para ponerlos en el cuento;
-- las elecciones de antes de cada lectura (protagonista, compañía, lugar) y el tamaño de letra preferido;
+- las elecciones de antes de cada lectura (protagonista, compañía, lugar) el tamaño de letra preferido y si el sonido ambiente está encendido;
 - el historial de los cuentos leídos, con el final al que se llegó, y el punto en que se interrumpió una lectura.
 
 Esta información nunca sale del móvil. Se borra con la aplicación cuando se desinstala, y el nombre se puede cambiar en cualquier momento en la pantalla de inicio.

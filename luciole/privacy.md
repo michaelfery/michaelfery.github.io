@@ -9,7 +9,7 @@ translation_key: luciole-privacy
 
 # Politique de confidentialité de Luciole
 
-*Dernière mise à jour : 3 octobre 2026.*
+*Dernière mise à jour : 30 décembre 2026.*
 
 Luciole est une application Android d'histoires du soir, lues à voix haute par un parent à son enfant. Elle est éditée par son auteur, à titre personnel.
 
@@ -26,7 +26,7 @@ Luciole elle-même ne collecte, ne transmet et ne partage aucune donnée personn
 Pour fonctionner, Luciole enregistre sur l'appareil, et seulement là :
 
 - le prénom de l'enfant et l'accord choisi (« elle » ou « il »), pour les placer dans l'histoire ;
-- les choix faits avant chaque lecture (héros, compagnon, décor) et la taille de texte préférée ;
+- les choix faits avant chaque lecture (héros, compagnon, décor) la taille de texte préférée et l'ambiance sonore, allumée ou éteinte ;
 - l'historique des histoires lues, avec la fin obtenue, et la page où une lecture a été interrompue.
 
 Ces informations ne quittent jamais le téléphone. Elles sont effacées avec l'application quand on la désinstalle, et le prénom se change à tout moment depuis l'accueil.

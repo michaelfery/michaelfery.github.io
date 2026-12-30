@@ -9,7 +9,7 @@ translation_key: luciole-privacy
 
 # Luciole Privacy Policy
 
-*Last updated: 3 October 2026.*
+*Last updated: 30 December 2026.*
 
 Luciole is an Android app of bedtime stories, read aloud by a parent to their child. It is published by its author, as an individual.
 
@@ -26,7 +26,7 @@ Luciole itself collects, sends and shares no personal data.
 To work, Luciole stores on the device, and only there:
 
 - the child’s name and the chosen pronoun (“she” or “he”), to place them in the story;
-- the choices made before each reading (hero, companion, place) and the preferred text size;
+- the choices made before each reading (hero, companion, place) the preferred text size and whether the background sound is on;
 - the history of stories read, with the ending reached, and the page where a reading was interrupted.
 
 This information never leaves the phone. It is erased with the app when it is uninstalled, and the name can be changed at any time from the home screen.

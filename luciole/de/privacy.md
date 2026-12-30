@@ -9,7 +9,7 @@ translation_key: luciole-privacy
 
 # Datenschutzerklärung von Luciole
 
-*Zuletzt aktualisiert: 8. November 2026.*
+*Zuletzt aktualisiert: 30. Dezember 2026.*
 
 Luciole ist eine Android-App mit Gutenachtgeschichten, die ein Erwachsener seinem Kind vorliest. Sie wird von ihrem Autor als Privatperson veröffentlicht.
 
@@ -26,7 +26,7 @@ Luciole selbst sammelt, sendet und teilt keine personenbezogenen Daten.
 Damit sie funktioniert, speichert Luciole auf dem Gerät, und nur dort:
 
 - den Namen des Kindes und das gewählte Pronomen („sie“ oder „er“), um sie in die Geschichte einzusetzen;
-- die Entscheidungen vor jedem Lesen (Hauptrolle, Begleitung, Ort) und die gewünschte Schriftgröße;
+- die Entscheidungen vor jedem Lesen (Hauptrolle, Begleitung, Ort) die gewünschte Schriftgröße und ob der Hintergrundklang an ist;
 - den Verlauf der gelesenen Geschichten mit dem erreichten Ende und die Stelle, an der ein Lesen unterbrochen wurde.
 
 Diese Informationen verlassen das Handy nie. Sie werden mit der App gelöscht, wenn sie deinstalliert wird, und der Name lässt sich jederzeit auf dem Startbildschirm ändern.
