@@ -112,6 +112,10 @@
         <h2 id="features-title">What it changes</h2>
         <ul role="list">
           <li>
+            <h3>Bring your books along</h3>
+            <p>Import your Goodreads library from Settings › Sync &amp; data, with your shelves, ratings and dates. Book details and covers then fill in on their own, and an import can be undone in one tap.</p>
+          </li>
+          <li>
             <h3>Your library, no account needed</h3>
             <p>It works entirely on-device. No account is required to get started.</p>
           </li>
@@ -121,11 +125,15 @@
           </li>
           <li>
             <h3>Where you stand, at a glance</h3>
-            <p>Four statuses: To Read, Reading, Read, DNF. Page progress, and a Continue Reading section to pick up where you left off.</p>
+            <p>Four statuses: To Read, Reading, Read, DNF. Reading shows the books you are in and their page, and what comes next.</p>
           </li>
           <li>
             <h3>Your reading journey</h3>
-            <p>A yearly goal, books and pages read in Stats, a timeline of your changes, and a 5-star rating.</p>
+            <p>A yearly goal, books and pages read in Journey, a timeline of your changes, and a rating from one to five stars, half stars included. At the end of the year, “My year in books” tells it back to you, to share as an image.</p>
+          </li>
+          <li>
+            <h3>Your books stay yours</h3>
+            <p>Export them whenever you like to a CSV file. Share your wishlist, your library or a collection as text, a PDF or an image. Import, export and sharing are free.</p>
           </li>
           <li>
             <h3>On your other devices, if you want</h3>
@@ -139,9 +147,9 @@
       <div class="app-container">
         <h2 id="steps-title">How it works</h2>
         <ol role="list">
-          <li><p>You look a book up by title, author or ISBN, or scan its barcode.</p></li>
+          <li><p>You look a book up by title, author or ISBN, scan its barcode, or import your Goodreads library.</p></li>
           <li><p>You give it a status: To Read, Reading, Read, DNF. You log your pages, your rating, your notes.</p></li>
-          <li><p>Stats shows your goal for the year and your journey. Google sync is there if you want it.</p></li>
+          <li><p>Journey shows your goal for the year and your reading. Google Drive backup is there if you want it.</p></li>
         </ol>
       </div>
     </section>
@@ -149,18 +157,21 @@
     <section class="app-shots" aria-labelledby="shots-title">
       <div class="app-container">
         <h2 id="shots-title">Screenshots</h2>
-        <div class="app-shots__track" tabindex="0" role="region" aria-label="Four images of the app, scrolls horizontally">
+        <div class="app-shots__track" tabindex="0" role="region" aria-label="Five images of the app, scrolls horizontally">
           <figure>
-            <img src="../assets/shots/en/01-accueil.webp" alt="'Every book you own, in its place. Your library, your reading, your pace. Offline, no account needed.' A reading corner with full shelves, and the My Library screen on a phone." width="540" height="960" loading="lazy">
+            <img src="../assets/shots/en/01-accueil.webp" alt="'Every book you own, in its place. Your library, your reading, your pace. Offline, no account needed.' A reading corner with full shelves, and the Reading screen on a phone: Intermezzo by Sally Rooney, page 164 of 448." width="540" height="960" loading="lazy">
           </figure>
           <figure>
-            <img src="../assets/shots/en/02-bibliotheque.webp" alt="'Your library, at a glance. Covers, statuses, filters. The book you are reading stays on top.' My Library: search by title, author or ISBN, the filters, 'Continue reading' on Notre-Dame de Paris, page 583 of 940, then the covers in a grid." width="540" height="960" loading="lazy">
+            <img src="../assets/shots/en/02-bibliotheque.webp" alt="'Your library, at a glance. Covers, statuses, filters, and your Goodreads books in one import.' The Library: search by title, author or ISBN, the status tabs, then the covers in a grid." width="540" height="960" loading="lazy">
           </figure>
           <figure>
-            <img src="../assets/shots/en/03-fiche.webp" alt="'One card per book, everything at hand. Status, rating, dates, progress: each value changes with a tap.' The card for Notre-Dame de Paris: status Reading, rating, owned, dates, page 583 of 940 and 62%, my notes and collections." width="540" height="960" loading="lazy">
+            <img src="../assets/shots/en/03-fiche.webp" alt="'One card per book, everything at hand. Page, status, rating: each value changes with a tap.' The card for Intermezzo: page 164 of 448, status Reading, progress at 37%, then Rate, Owned and Wishlist." width="540" height="960" loading="lazy">
           </figure>
           <figure>
-            <img src="../assets/shots/en/04-parcours.webp" alt="'Your reading, your pace. A yearly goal, this month's books and pages, the thread of your reading.' My Journey: the 2026 reading goal at 3 of 12 books, 1 book and 1,312 pages read in September, then recent activity." width="540" height="960" loading="lazy">
+            <img src="../assets/shots/en/04-parcours.webp" alt="'Your reading, your pace. A yearly goal, this month's books and pages.' Journey: 'My 2026 in books', the goal at 11 books read of 12, then 1 book and 224 pages read in December." width="540" height="960" loading="lazy">
+          </figure>
+          <figure>
+            <img src="../assets/shots/en/05-bilan.webp" alt="'Your year, in books. Your reading year, card by card, to share as an image.' A card of 'My 2026': 4,495 pages, about 12 a day, and the year's books stacked up, about 30 cm." width="540" height="960" loading="lazy">
           </figure>
         </div>
       </div>
@@ -171,7 +182,7 @@
         <h2 id="privacy-title">Your data</h2>
         <div class="app-privacy__box">
           <p>Your library is saved locally first: it works without a Google account. If you turn sync on, it is copied to a private folder in your own Google Drive, and nowhere else. There is no Bookfolio server. Android also keeps an encrypted backup of it, as it does for your other apps; you can turn that off.</p>
-          <p>What leaves the device: the terms you type to search for a book, sent to Google Books (and to Open Library as a fallback), and the cover images it downloads.</p>
+          <p>What leaves the device: the terms you type to search for a book, sent to Google Books (and to Open Library as a fallback), the cover images it downloads and, after an import, the ISBN or the title and author of the imported books, to complete their details (Open Library, the BnF, then Google Books). The imported file itself never leaves the device.</p>
 
           <h3>The permissions it asks for</h3>
           <ul>
@@ -210,8 +221,12 @@
           <p>Only if you turn it on. Firebase Analytics and Crashlytics are disabled by default; the events sent, if you enable them, carry no personal data and no book content.</p>
         </details>
         <details>
-          <summary>Where is the wishlist?</summary>
-          <p>It is off by default. Enable the wishlist feature in Settings: the books you mark appear there, and an optional wishlist reminder exists.</p>
+          <summary>I come from Goodreads: do I have to type everything again?</summary>
+          <p>No. On goodreads.com, from a computer: My Books › Import and export › Export Library. Then open the file you receive with Bookfolio, or pick it in Settings › Sync &amp; data › Import from Goodreads. Statuses, ratings, dates and shelves come along, and an import can be undone in one tap.</p>
+        </details>
+        <details>
+          <summary>Can I get my books back out?</summary>
+          <p>Yes, whenever you like: Settings › Sync &amp; data › Export as CSV writes a spreadsheet file with all your books, notes and dates. It is free.</p>
         </details>
       </div>
     </section>
