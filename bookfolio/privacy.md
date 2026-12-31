@@ -9,7 +9,7 @@ translation_key: bookfolio-privacy
 
 # Politique de confidentialité de Bookfolio
 
-*Dernière mise à jour : 16 septembre 2026*
+*Dernière mise à jour : 1er janvier 2027*
 
 
 Bookfolio est une application de suivi de lecture. Cette page décrit ce
@@ -24,9 +24,10 @@ mérite une phrase claire.
 **Il n'existe aucun serveur Bookfolio et aucun compte Bookfolio.** Votre
 bibliothèque vit sur votre téléphone. Des copies en sortent dans trois cas :
 la sauvegarde d'Android, active par défaut ; la synchronisation Google Drive,
-si vous l'activez ; la télémétrie, si vous l'activez. Chercher un livre envoie
-vos termes de recherche à Google Books, ou à Open Library quand Google Books
-ne trouve rien.
+si vous l'activez ; la télémétrie, si vous l'activez, qui ne contient pas vos
+livres. Pour trouver un livre, sa fiche et sa couverture, l'application envoie
+vos termes de recherche, ou l'ISBN, le titre et l'auteur du livre, à des
+catalogues publics : Google Books d'abord, puis ceux listés plus bas.
 
 ---
 
@@ -53,7 +54,7 @@ par lui.
 
 ## Ce qui sort de l'appareil, et quand
 
-Six cas. Le premier n'est pas déclenché par vous, c'est pour cette raison
+Sept cas. Le premier n'est pas déclenché par vous, c'est pour cette raison
 qu'il est en tête.
 
 **La sauvegarde automatique d'Android.** Android copie `bookfolio.db` et
@@ -77,13 +78,28 @@ téléphone.
 
 **La recherche d'un livre.** Quand vous tapez un titre, un auteur ou un ISBN,
 ou que vous scannez un code-barres, l'application envoie les termes de
-recherche à l'**API Google Books**, et à **Open Library** quand Google Books ne
-renvoie rien. Les requêtes vers Google Books portent le nom de paquet et le
-certificat de signature de l'application, ce qui permet à Google de restreindre
-la clé d'API à cette application ; elles ne portent rien sur vous. Les
-couvertures sont ensuite téléchargées depuis Google Books ou Open Library. La
-lecture du code-barres se fait sur l'appareil : aucune image ni vidéo n'en
-sort.
+recherche à l'**API Google Books**, et l'ISBN à **Open Library** quand Google
+Books ne renvoie rien. Si la fiche trouvée est incomplète, l'ISBN est aussi
+envoyé à Open Library et au catalogue de la **Bibliothèque nationale de
+France** (BnF). Les requêtes vers Google Books portent le nom de paquet et le
+certificat de signature de l'application, ce qui permet à Google de
+restreindre la clé d'API à cette application ; elles ne portent rien sur vous.
+Les couvertures sont ensuite téléchargées depuis Google Books ou, quand il
+n'en a pas, cherchées par ISBN chez Open Library, la BnF, le serveur d'images
+d'un groupe d'éditeurs de bande dessinée (`bdi.dlpdomain.com`) et
+**inventaire.io**. La lecture du code-barres se fait sur l'appareil : aucune
+image ni vidéo n'en sort.
+
+- **Une partie de ces demandes se fait en arrière-plan**, sans action de votre
+  part : l'application cherche ainsi la couverture ou le type (roman, bande
+  dessinée, etc.) des livres que vous avez déjà, par leur ISBN.
+- **Après un import**, le fichier que vous choisissez est lu sur l'appareil et
+  n'est envoyé nulle part. L'application complète ensuite les livres importés
+  auprès des mêmes catalogues, par ISBN, ou par titre et auteur quand le
+  fichier ne donne pas d'ISBN.
+- **Ces services reçoivent votre adresse IP**, comme tout site que vous
+  consultez. L'application ne leur envoie ni votre nom, ni vos notes, ni vos
+  dates, ni votre avis sur un livre.
 
 **La synchronisation Google Drive.** Si vous connectez Google, l'application
 demande exactement une autorisation : `drive.appdata`, le dossier privé que
@@ -115,11 +131,23 @@ sont utilisées, quelle version tourne) et **Firebase Crashlytics** (diagnostics
 de plantage). Les deux sont **désactivées par défaut** : l'application est
 livrée avec la collecte coupée, et rien ne part tant que vous ne les activez
 pas, à l'onboarding ou dans Réglages › Sync et données. Vous pouvez les couper
-à tout moment. Les événements envoyés ne contiennent aucune donnée personnelle
-et rien sur vos livres. Ce que Firebase en fait, et combien de temps il les
-conserve, relève de la politique de confidentialité Firebase de Google.
-L'identifiant publicitaire est retiré de l'application dans tous les cas, quel
-que soit votre choix.
+à tout moment.
+
+- **Ce que l'application envoie** : les écrans ouverts, les actions faites
+  (livre ajouté, statut changé, liste partagée, import terminé, etc.), et des
+  ordres de grandeur, comme la tranche de taille de votre wishlist. Jamais un
+  titre, un auteur, un ISBN, une note ni une recherche.
+- **Ce que Firebase ajoute de lui-même** : un identifiant propre à cette
+  installation, qui n'est relié ni à votre nom ni à votre compte ; le modèle
+  de l'appareil et la version d'Android ; les achats faits dans l'application
+  (produit et prix) ; et une zone géographique approximative, déduite de
+  l'adresse IP masquée. L'application ne demande jamais votre position.
+- **Qui les voit** : l'auteur de l'application, sous forme de statistiques et
+  de rapports de plantage, pour savoir quoi améliorer et quoi corriger.
+
+Ce que Firebase en fait, et combien de temps il les conserve, relève de la
+politique de confidentialité Firebase de Google. L'identifiant publicitaire
+est retiré de l'application dans tous les cas, quel que soit votre choix.
 
 **Un pourboire ou le badge supporter.** Le paiement est traité par Google
 Play, pas par Bookfolio. Vous communiquez vos informations de paiement à
@@ -127,6 +155,12 @@ Google ; l'application ne les voit jamais. Bookfolio reçoit uniquement la
 confirmation que l'achat a abouti, et relit votre statut de supporter depuis
 Google Play. Ce que Google collecte à cette occasion relève de la politique de
 confidentialité de Google.
+
+**Un partage ou un export que vous lancez.** Quand vous partagez une liste ou
+exportez vos livres, l'application prépare le texte ou le fichier sur
+l'appareil, puis Android le remet à l'application ou à l'emplacement que vous
+choisissez. Une liste partagée ne contient que les titres, les auteurs, les
+ISBN et les couvertures. L'export CSV contient aussi vos notes et vos dates.
 
 **Un avis sur le Play Store.** Au bout d'un moment, l'application peut
 proposer une fois de la noter. L'échange se fait entre votre appareil et
@@ -142,7 +176,7 @@ Celles que vous verriez en inspectant l'application :
 |---|---|
 | Caméra | Scanner des codes-barres, seulement pendant que le scanner est ouvert. Facultative : saisir l'ISBN trouve le même livre, et un appareil sans caméra peut installer l'application. |
 | Notifications | Les rappels de lecture : le livre en cours, la wishlist, un bilan hebdomadaire. Locaux, optionnels, et coupés tant que vous ne les activez pas. |
-| Internet, état du réseau | La recherche de livres, les couvertures, la synchronisation Google Drive. |
+| Internet, état du réseau | La recherche de livres, les couvertures, la synchronisation Google Drive, les achats et la télémétrie si vous l'activez. |
 | Vibration | Une courte vibration quand un code-barres est lu. |
 | Achats Google Play | Les pourboires et le badge supporter. |
 
@@ -154,10 +188,12 @@ est explicitement retirée de l'application.
 ## Ce que Bookfolio ne fait pas
 
 - Pas de publicité, pas de régie, pas d'identifiant publicitaire.
-- Pas de revente ni de partage de données à des tiers.
+- Pas de revente de données, et aucun envoi à des tiers en dehors des cas
+  décrits plus haut.
 - Pas de compte Bookfolio, pas d'adresse e-mail demandée.
-- Pas de localisation, pas de contacts, pas d'accès à vos photos ; la caméra
-  n'affiche qu'un aperçu en direct et n'enregistre rien.
+- Pas d'accès à la position de l'appareil, à vos contacts ni à vos photos ; la
+  caméra n'affiche qu'un aperçu en direct et n'enregistre rien. Seule la
+  télémétrie, si vous l'activez, déduit une zone approximative de l'adresse IP.
 - Pas de télémétrie sans votre activation.
 
 ---
@@ -185,7 +221,8 @@ propre compte Google. Vous en avez le contrôle direct :
 - **Télémétrie** : la couper dans Réglages ; les demandes concernant des
   données déjà envoyées à Firebase passent par Google.
 
-Il n'y a rien à nous demander, puisque nous n'avons rien.
+En dehors de cette télémétrie, il n'y a rien à nous demander, puisque nous
+n'avons rien.
 
 ---
 
