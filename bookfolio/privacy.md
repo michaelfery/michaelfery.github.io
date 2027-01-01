@@ -27,7 +27,8 @@ la sauvegarde d'Android, active par défaut ; la synchronisation Google Drive,
 si vous l'activez ; la télémétrie, si vous l'activez, qui ne contient pas vos
 livres. Pour trouver un livre, sa fiche et sa couverture, l'application envoie
 vos termes de recherche, ou l'ISBN, le titre et l'auteur du livre, à des
-catalogues publics : Google Books d'abord, puis ceux listés plus bas.
+catalogues publics : Google Books d'abord, puis ceux listés plus bas. Et si
+vous lui partagez la page web d'un livre, elle lit cette page.
 
 ---
 
@@ -41,6 +42,7 @@ Bookfolio peut lire :
 | Les livres que vous ajoutez : titre, auteurs, éditeur, année, ISBN, catégories, résumé, adresse de la couverture | base de données locale (`bookfolio.db`) |
 | Vos lectures : statut (À lire, En cours, Lu, DNF), dates de début et de fin, pages lues, note, notes, wishlist, possédé | même base |
 | Vos collections | même base |
+| Vos prêts et emprunts : le nom de la personne, tel que vous l'écrivez ou le choisissez dans vos contacts, et les dates de prêt et de retour | même base |
 | Votre journal d'activité | même base |
 | Vos recherches récentes | même base |
 | Vos réglages : thème, couleur d'accent, rappels, objectif annuel, choix de télémétrie | préférences locales (`bookfolio_prefs.xml`) |
@@ -54,7 +56,7 @@ par lui.
 
 ## Ce qui sort de l'appareil, et quand
 
-Sept cas. Le premier n'est pas déclenché par vous, c'est pour cette raison
+Huit cas. Le premier n'est pas déclenché par vous, c'est pour cette raison
 qu'il est en tête.
 
 **La sauvegarde automatique d'Android.** Android copie `bookfolio.db` et
@@ -101,6 +103,23 @@ image ni vidéo n'en sort.
   consultez. L'application ne leur envoie ni votre nom, ni vos notes, ni vos
   dates, ni votre avis sur un livre.
 
+**Une page que vous partagez avec Bookfolio.** Quand vous partagez la page
+d'un livre depuis votre navigateur ou une autre application, Bookfolio lit le
+texte partagé sur l'appareil. S'il contient l'adresse d'une page web,
+l'application ouvre cette page, une fois, pour y trouver l'ISBN, le titre, les
+auteurs, l'éditeur, la date de parution et le nombre de pages.
+
+- **Le site de cette page reçoit** votre adresse IP, comme quand vous le
+  consultez, ainsi que le nom et la version de l'application. Bookfolio
+  n'envoie ni cookie ni information sur vous, et ne suit aucun lien de la
+  page, hormis une redirection décidée par le site.
+- **Certains sites ne sont jamais lus** : Amazon, Audible et Goodreads. Pour
+  eux, l'application n'utilise que le texte partagé.
+- **Le livre est ensuite cherché** dans les catalogues ci-dessus, par son ISBN
+  ou, à défaut, par le titre partagé.
+- **Rien n'est lu sans votre geste** : l'application n'ouvre que la page que
+  vous lui partagez.
+
 **La synchronisation Google Drive.** Si vous connectez Google, l'application
 demande exactement une autorisation : `drive.appdata`, le dossier privé que
 Google Drive réserve à chaque application. Cette autorisation ne donne à
@@ -109,12 +128,13 @@ ni votre nom, ni votre adresse e-mail, ni votre photo de profil. Deux choses
 sont écrites dans ce dossier :
 
 - une archive complète de votre bibliothèque et de vos réglages
-  (`bookfolio.db` et `bookfolio_prefs.xml`), pour qu'un nouvel appareil puisse
-  la restaurer ;
+  (`bookfolio.db` et `bookfolio_prefs.xml`), prêts et emprunts compris, pour
+  qu'un nouvel appareil puisse la restaurer ;
 - un fichier de synchronisation par livre : ISBN, statut, dates, progression,
-  note, wishlist, possédé, notes, plus le titre, les auteurs et l'adresse de la
-  couverture pour qu'un autre appareil reconnaisse le livre. Il est fusionné
-  dans les deux sens entre vos appareils.
+  note, wishlist, possédé, notes, type, genres, format, plus le titre, les
+  auteurs et l'adresse de la couverture pour qu'un autre appareil reconnaisse
+  le livre. Il est fusionné dans les deux sens entre vos appareils. Les prêts
+  n'y figurent pas.
 
 Le jeton qui autorise tout cela est stocké chiffré sur l'appareil.
 Réglages › « Déconnecter le compte Google » supprime ce jeton de cet
@@ -134,9 +154,10 @@ pas, à l'onboarding ou dans Réglages › Sync et données. Vous pouvez les cou
 à tout moment.
 
 - **Ce que l'application envoie** : les écrans ouverts, les actions faites
-  (livre ajouté, statut changé, liste partagée, import terminé, etc.), et des
-  ordres de grandeur, comme la tranche de taille de votre wishlist. Jamais un
-  titre, un auteur, un ISBN, une note ni une recherche.
+  (livre ajouté, statut changé, liste partagée, import terminé, livre prêté ou
+  rendu, etc.), et des ordres de grandeur, comme la tranche de taille de votre
+  wishlist. Jamais un titre, un auteur, un ISBN, une note, une recherche, ni le
+  nom d'une personne à qui vous prêtez ou empruntez.
 - **Ce que Firebase ajoute de lui-même** : un identifiant propre à cette
   installation, qui n'est relié ni à votre nom ni à votre compte ; le modèle
   de l'appareil et la version d'Android ; les achats faits dans l'application
@@ -161,6 +182,9 @@ exportez vos livres, l'application prépare le texte ou le fichier sur
 l'appareil, puis Android le remet à l'application ou à l'emplacement que vous
 choisissez. Une liste partagée ne contient que les titres, les auteurs, les
 ISBN et les couvertures. L'export CSV contient aussi vos notes et vos dates.
+Pour un livre prêté, « Envoyer un petit rappel » prépare un message avec le
+titre et la date de retour ; c'est vous qui choisissez l'application et la
+personne, et Bookfolio n'envoie rien lui-même.
 
 **Un avis sur le Play Store.** Au bout d'un moment, l'application peut
 proposer une fois de la noter. L'échange se fait entre votre appareil et
@@ -175,8 +199,8 @@ Celles que vous verriez en inspectant l'application :
 | Autorisation | Raison |
 |---|---|
 | Caméra | Scanner des codes-barres, seulement pendant que le scanner est ouvert. Facultative : saisir l'ISBN trouve le même livre, et un appareil sans caméra peut installer l'application. |
-| Notifications | Les rappels de lecture : le livre en cours, la wishlist, un bilan hebdomadaire. Locaux, optionnels, et coupés tant que vous ne les activez pas. |
-| Internet, état du réseau | La recherche de livres, les couvertures, la synchronisation Google Drive, les achats et la télémétrie si vous l'activez. |
+| Notifications | Les rappels de lecture (le livre en cours, la wishlist, un bilan hebdomadaire), coupés tant que vous ne les activez pas, et le rappel du retour d'un livre prêté ou emprunté, actif quand vous donnez une date de retour. Tous sont locaux et se coupent dans les réglages. |
+| Internet, état du réseau | La recherche de livres, les couvertures, la lecture d'une page que vous partagez, la synchronisation Google Drive, les achats et la télémétrie si vous l'activez. |
 | Vibration | Une courte vibration quand un code-barres est lu. |
 | Achats Google Play | Les pourboires et le badge supporter. |
 
@@ -191,7 +215,9 @@ est explicitement retirée de l'application.
 - Pas de revente de données, et aucun envoi à des tiers en dehors des cas
   décrits plus haut.
 - Pas de compte Bookfolio, pas d'adresse e-mail demandée.
-- Pas d'accès à la position de l'appareil, à vos contacts ni à vos photos ; la
+- Pas d'accès à la position de l'appareil, à votre carnet de contacts ni à vos
+  photos. Si vous choisissez un contact pour un prêt, Android ne montre à
+  l'application que cette fiche, et elle n'en garde que le nom. La
   caméra n'affiche qu'un aperçu en direct et n'enregistre rien. Seule la
   télémétrie, si vous l'activez, déduit une zone approximative de l'adresse IP.
 - Pas de télémétrie sans votre activation.
@@ -212,6 +238,9 @@ propre compte Google. Vous en avez le contrôle direct :
 
 - **Accès et rectification** : tout est visible et modifiable dans
   l'application.
+- **Le nom d'une personne** : effacer un prêt, ou retirer le livre de votre
+  bibliothèque, l'efface de l'application. Les sauvegardes déjà faites le
+  gardent jusqu'à ce que la suivante les remplace.
 - **Effacement sur l'appareil** : désinstaller l'application supprime la base
   de données, les préférences et le cache. Si la sauvegarde Android est
   active, une copie antérieure peut subsister le temps que la prochaine
