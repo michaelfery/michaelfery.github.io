@@ -26,7 +26,8 @@ backup, which is on by default; Google Drive sync, if you turn it on; and
 telemetry, if you turn it on, which does not contain your books. To find a
 book, its details and its cover, the app sends your search terms, or the
 book's ISBN, title and author, to public catalogues: Google Books first, then
-those listed below.
+those listed below. And if you share a book's web page with it, it reads that
+page.
 
 ---
 
@@ -40,6 +41,7 @@ can read:
 | The books you add: title, authors, publisher, year, ISBN, categories, summary, cover address | local database (`bookfolio.db`) |
 | Your reading: status (To Read, Reading, Read, DNF), start and finish dates, page progress, rating, notes, wishlist, owned | same database |
 | Your collections | same database |
+| Your loans: the person's name, as you type it or pick it from your contacts, and the dates of the loan and the return | same database |
 | Your activity log | same database |
 | Your recent searches | same database |
 | Your settings: theme, accent colour, reminders, yearly goal, telemetry choices | local preferences (`bookfolio_prefs.xml`) |
@@ -52,7 +54,7 @@ None of this is transmitted to the author of the app, nor readable by him.
 
 ## What leaves the device, and when
 
-Seven cases. The first is not triggered by you, which is why it comes first.
+Eight cases. The first is not triggered by you, which is why it comes first.
 
 **Android's automatic backup.** Android copies `bookfolio.db` and
 `bookfolio_prefs.xml` to the backup space attached to your Google account, as
@@ -93,6 +95,21 @@ video leaves it.
   does not send them your name, your notes, your dates or your rating of a
   book.
 
+**A page you share with Bookfolio.** When you share a book's page from your
+browser or another app, Bookfolio reads the shared text on the device. If it
+contains the address of a web page, the app opens that page, once, to find the
+ISBN, title, authors, publisher, publication date and number of pages.
+
+- **The site of that page receives** your IP address, as when you visit it, and
+  the app's name and version. Bookfolio sends no cookie and nothing about you,
+  and follows no link on the page, other than a redirection made by the site.
+- **Some sites are never read**: Amazon, Audible and Goodreads. For them, the
+  app uses only the shared text.
+- **The book is then looked up** in the catalogues above, by its ISBN or,
+  failing that, by the shared title.
+- **Nothing is read unless you ask**: the app opens only the page you share
+  with it.
+
 **Google Drive sync.** If you connect Google, the app asks for exactly one
 authorization: `drive.appdata`, the private folder that Google Drive keeps for
 each app. That authorization gives Bookfolio no access to the rest of your
@@ -100,11 +117,11 @@ Drive, and no identity data: not your name, not your e-mail address, not your
 profile picture. Two things are written to that folder:
 
 - a complete archive of your library and settings (`bookfolio.db` and
-  `bookfolio_prefs.xml`), so that a new device can restore it;
+  `bookfolio_prefs.xml`), loans included, so that a new device can restore it;
 - a per-book sync file: ISBN, status, dates, progress, rating, wishlist,
-  owned, notes, plus title, authors and cover address so that another device
-  can recognise the book. It is merged in both directions between your
-  devices.
+  owned, notes, type, genres, format, plus title, authors and cover address so
+  that another device can recognise the book. It is merged in both directions
+  between your devices. Loans are not in it.
 
 The token that authorizes this is stored encrypted on the device.
 Settings › "Disconnect Google account" deletes that token from this device; it
@@ -122,9 +139,10 @@ sent until you switch them on, during onboarding or in Settings › Sync & data.
 You can switch them off at any time.
 
 - **What the app sends**: the screens opened, the actions taken (book added,
-  status changed, list shared, import finished and so on), and orders of
-  magnitude, such as the size range of your wishlist. Never a title, an
-  author, an ISBN, a note or a search.
+  status changed, list shared, import finished, book lent or returned and so
+  on), and orders of magnitude, such as the size range of your wishlist. Never
+  a title, an author, an ISBN, a note, a search, or the name of a person you
+  lend to or borrow from.
 - **What Firebase adds on its own**: an identifier for this installation,
   linked neither to your name nor to your account; the device model and the
   Android version; purchases made in the app (product and price); and an
@@ -147,6 +165,9 @@ that occasion is covered by Google's own privacy policy.
 the app prepares the text or the file on the device, then Android hands it to
 the app or the location you choose. A shared list contains only titles,
 authors, ISBNs and covers. The CSV export also contains your notes and dates.
+For a book you lent, the app can prepare a short reminder message with the
+title and the return date; you choose the app and the person, and Bookfolio
+sends nothing itself.
 
 **A review on the Play Store.** After a while, the app may offer once to rate
 it. The exchange happens between your device and Google Play.
@@ -160,8 +181,8 @@ The ones you would see if you inspected the app:
 | Permission | Reason |
 |---|---|
 | Camera | Scanning barcodes, only while the scanner is open. Optional: typing the ISBN finds the same book, and a device without a camera can install the app. |
-| Notifications | Reading reminders: the book in progress, the wishlist, a weekly summary. Local, optional, and off unless you turn them on. |
-| Internet, network state | Book search, cover images, Google Drive sync, purchases, and telemetry if you turn it on. |
+| Notifications | Reading reminders (the book in progress, the wishlist, a weekly summary), off unless you turn them on, and the reminder that a lent or borrowed book is due back, on when you give a return date. All are local and can be turned off in Settings. |
+| Internet, network state | Book search, cover images, reading a page you share, Google Drive sync, purchases, and telemetry if you turn it on. |
 | Vibration | A short buzz when a barcode is read. |
 | Google Play billing | Tips and the supporter badge. |
 
@@ -176,7 +197,9 @@ explicitly removed from the app.
 - No selling of data, and nothing sent to third parties beyond the cases
   described above.
 - No Bookfolio account, no e-mail address asked for.
-- No access to the device's location, your contacts or your photos; the camera
+- No access to the device's location, your address book or your photos. If you
+  pick a contact for a loan, Android shows the app that contact alone, and it
+  keeps only the name. The camera
   shows only a live preview and records nothing. Only telemetry, if you turn
   it on, derives an approximate area from the IP address.
 - No telemetry unless you turn it on.
@@ -196,6 +219,9 @@ Your data is on your device and, if you chose so, in your own Google account.
 You control it directly:
 
 - **Access and correction**: everything is visible and editable in the app.
+- **A person's name**: deleting a loan, or removing the book from your library,
+  deletes it from the app. Backups already made keep it until the next one
+  replaces them.
 - **Deletion on the device**: uninstalling the app deletes the database, the
   preferences and the cache. If Android's backup is on, an earlier copy may
   survive until the next backup replaces it.
